@@ -48,11 +48,11 @@
 \Author[C]{David}{Farrell}
 \Author[M]{Romain}{Fiévet}
 \Author[M]{Henning}{Franke}
-\Author[M]{Helene}{Gloeckner}
+\Author[M]{Helene M.}{Gloeckner}
 \Author[D]{Christian}{Heske}
 \Author[M]{Cathy}{Hohenegger}
 \Author[F,M]{Wei-Ting}{Hsiao}
-\Author[L]{Evi}{Jäkel}
+\Author[L]{Evelyn}{Jäkel}
 \Author[M]{Friedhelm}{Jansen}
 \Author[V]{Suelly}{Katiza}
 \Author[M]{Daniel}{Klocke}
@@ -70,7 +70,7 @@
 \Author[M]{Elina}{Plesca}
 \Author[C]{Chavez}{Pope}
 \Author[U]{Veronika}{Pörtge}
-\Author[P]{Basile}{Poujol}
+\Author[P,Z]{Basile}{Poujol}
 \Author[M]{Divya Sri}{Praturi}
 \Author[M]{René}{Redler}
 \Author[M]{Marius}{Rixen}
@@ -83,24 +83,23 @@
 \Author[M]{Luca}{Schmidt}
 \Author[L]{Patrizia}{Schoch}
 \Author[M]{Jairo}{Segura Bermudez}
-\Author[A]{Martin}{Singh}
+\Author[A]{Martin S.}{Singh}
 \Author[T]{Annett}{Skupin}
 \Author[U]{Anja}{Stallmach}
-\Author[U]{Anna}{Weber}
-\Author[F]{Allison}{Wing}
+\Author[U,d]{Anna}{Weber}
+\Author[F]{Allison A.}{Wing}
 \Author[M]{Marius}{Winkler}
 \Author[D]{Martin}{Wirth}
 \Author[L]{Kevin}{Wolf}
 \Author[M]{Yuting}{Wu}
-\Author[D]{Sabrina}{Zechlau}
+\Author[U,D]{Sabrina}{Zechlau}
 \Author[U]{Tobias}{Zinner}
 \Author[X]{Martin}{Z{\"o}ger}
 
-
-\affil[M]{Max Planck Institute for Meteorology, Hamburg, Germany}
-\affil[D]{Institute of Atmospheric Physics, German Aerospace Center (DLR), Oberpfaffenhofen, Germany}
-\affil[H]{Meteorological Institute, Universität Hamburg, Hamburg, Germany}
 \affil[L]{Leipzig Institute for Meteorology, Leipzig University, Leipzig, Germany}
+\affil[M]{Max Planck Institute for Meteorology, Hamburg, Germany}
+\affil[D]{Deutsches Zentrum für Luft- und Raumfahrt, Institut für Physik der Atmosphäre, Oberpfaffenhofen, Germany}
+\affil[H]{Meteorological Institute, Universität Hamburg, Hamburg, Germany}
 \affil[U]{Meteorological Institute, Ludwig-Maximilians-Universität München, Munich, Germany}
 \affil[P]{Laboratoire de Météorologie Dynamique/IPSL, Sorbonne Université, École Normale Supérieure, École Polytechnique, CNRS, Paris, France}
 \affil[T]{Leibniz Institute for Tropospheric Research (TROPOS), Leipzig, Germany}
@@ -108,12 +107,13 @@
 \affil[C]{Caribbean Institute for Meteorology and Hydrology (CIMH), Bridgetown, Barbados}
 \affil[V]{Instituto Nacional de Meteorologia e Geofísica (INMG), Sal, Cabo Verde}
 \affil[F]{Department of Earth, Ocean and Atmospheric Science, Florida State University, Tallahassee, FL, USA}
-\affil[A]{ARC Centre of Excellence for the Weather of the 21st Century and School of Earth Atmosphere and Environment, Monash University, Clayton, Victoria, Australia}
+\affil[A]{ARC Centre of Excellence for the Weather of the 21st Century and School of Earth, Atmosphere and Environment, Monash University, Clayton, Victoria, Australia}
 \affil[I]{Institute of Meteorology and Climate Research Troposphere Research (IMKTRO), Karlsruhe Institute of Technology (KIT), Karlsruhe, Germany}
 \affil[N]{Institute for Astronomy, Astrophysics, Space Applications and Remote Sensing, National Observatory of Athens, Athens, Greece}
 \affil[E]{Department of Geoscience and Remote Sensing, Delft University of Technology, Delft, the Netherlands}
 \affil[X]{Flight Experiments, Measurement and Sensor Technology, German Aerospace Center (DLR), Oberpfaffenhofen, Germany}
-
+\affil[Z]{Lycée Baimbridge, Les Abymes, Guadeloupe, France}
+\affil[d]{now at: Deutsches Zentrum für Luft- und Raumfahrt, Institut für Physik der Atmosphäre, Oberpfaffenhofen, Germany}
 %% The [] brackets identify the author with the corresponding affiliation. 1, 2, 3, etc. should be inserted.
 
 
@@ -135,7 +135,6 @@
 
 \begin{abstract}
 Mesoscale structures in the tropical atmosphere, from cloud clusters to regions of weak surface winds, are thought to influence the tropical energy budget and circulation, yet remain difficult to observe comprehensively. Here, we present the PERCUSION campaign, which in August and September 2024 used the German High Altitude and Long Range Research Aircraft (HALO), configured as a flying cloud observatory, to sample the Atlantic Intertropical Convergence Zone (ITCZ) and its adjacent subsiding regions. During 23 research flights, based first in the eastern Atlantic (Sal, Cabo Verde) and then in the western Atlantic (Barbados), HALO followed a generic flight strategy: circular flight paths with regular dropsonde releases were placed at the edges and in the centre of the ITCZ, identified as the region of high column water vapour (CWV). Of the 90 dropsonde circles, 87 yielded profiles of area-averaged vertical velocity. The observations span the full transition from the dry, subsiding regions outside the ITCZ to the moist, ascending regions inside it. Three case studies illustrate the data and the substantial day-to-day variability of the ITCZ's mesoscale structure, including a day on which high CWV coincided with little deep convection in the ITCZ centre. The resulting dataset provides a benchmark for testing theories and for evaluating satellite retrievals and storm-resolving simulations.
-% TODO: check that "regular dropsonde releases" is accurate.
 % TODO: include more on ocean depending on VELOX.
 \end{abstract}
 
@@ -461,7 +460,7 @@ Each snapshot is accompanied by output from 1.25\,km ICON limited-area simulatio
 \sbox{\itczedgebox}{\includegraphics[width=0.8\linewidth]{figures/figures_itcz_outside.png}}
 \usebox{\itczedgebox}\\[4pt]
 \includegraphics[width=0.8\linewidth]{figures/PERCUSION_20240822_VELOX_Pushbroom_F1_cut.png}
-\caption{HALO flight \textit{HALO-20240822a} on the 22nd of August 2024 based in Sal (Cabo Verde) with five dropsonde circles. (a) Along flight track measurements of CWV from HAMP are shown in colours (bounded by a black contour). Background colours show the LAM simulated CWV distribution at 16:00 UTC with the 48\,\unit{mm} CWV isoline highlighted in black. The orange line shows the flight track during a dropsonde circle at the edge of the ITCZ and shown in more detail in (b), which shows the circle mean vertical velocity calculated from the dropsondes, (c) which shows the equivalent radar reflectivity factor ($Z_e$) measured by HAMP and the total backscatter ratio measured by WALES, and (d) which shows two-dimensional brightness temperature in the 7.7 to 12.0\,\unit{\mu m} channel measured by VELOX.}
+\caption{\textbf{Please note: this figure is still work in progress!} HALO flight \textit{HALO-20240822a} on the 22nd of August 2024 based in Sal (Cabo Verde) with five dropsonde circles. (a) Along flight track measurements of CWV from HAMP are shown in colours (bounded by a black contour). Background colours show the LAM simulated CWV distribution at 16:00 UTC with the 48\,\unit{mm} CWV isoline highlighted in black. The orange line shows the flight track during a dropsonde circle at the edge of the ITCZ and shown in more detail in (b), which shows the circle mean vertical velocity calculated from the dropsondes, (c) which shows the equivalent radar reflectivity factor ($Z_e$) measured by HAMP and the total backscatter ratio measured by WALES, and (d) which shows two-dimensional brightness temperature in the 7.7 to 12.0\,\unit{\mu m} channel measured by VELOX.}
 \label{fig:at_edge_of_itcz}
 \end{figure}
 
@@ -483,7 +482,7 @@ Together, the vertical velocity, cloud, and aerosol distributions point to an in
 \includegraphics[width=0.8\linewidth]{figures/PERCUSION_20240903_VELOX_Pushbroom_F1_1510_1520_cut.png}
 % TODO: replace (a) LAM outgoing SW with LAM OLR (including caption!);
 % FYI: congestus layer in (c)
-\caption{Example of a flight with deep convection in the centre of the ITCZ (flight ID HALO-20240903a). (a) Outgoing shortwave radiation from Limited Area Model (LAM) simulations, with flight-segmentation elements shown in different colours (see legend). For the central ITCZ circle: (b) vertical velocity profile; (c) radar reflectivity from HAMP and relative humidity profiles from WALES.
+\caption{\textbf{Please note: this figure is still work in progress!} Example of a flight with deep convection in the centre of the ITCZ (flight ID HALO-20240903a). (a) Outgoing shortwave radiation from Limited Area Model (LAM) simulations, with flight-segmentation elements shown in different colours (see legend). For the central ITCZ circle: (b) vertical velocity profile; (c) radar reflectivity from HAMP and relative humidity profiles from WALES.
 Light grey line indicates the time period showing VELOX measurements in (d). (d) Ten-minute inset of two-dimensional brightness temperature measured by VELOX in the 7.7--12.0\,\unit{\mu m} channel.}
 \label{fig:deep_conv_itcz}
 \end{figure}
@@ -519,7 +518,7 @@ The large cloud-top effective radii (reff between about 15\,\unit{\mu m} and 30\
 \usebox{\itczedgebox}\\[4pt]
 \includegraphics[width=0.7\linewidth]{figures/specMACS_20240907a.png}
 % TODO (figure): colour bar for surface wind speed and/or 3 m s-1 isoline in (a); zero line in (b); mark times of doldrums dropsondes along the time axis of (c).
-\caption{Example of a flight with wind-still conditions in the centre of the ITCZ (flight ID HALO-20240907a). 
+\caption{\textbf{Please note: this figure is still work in progress!} Example of a flight with wind-still conditions in the centre of the ITCZ (flight ID HALO-20240907a). 
 (a) HALO flight track (black line) and dropsonde locations (black circles) for the flight on 7 September 2024. 
 The background shows horizontal surface wind speed from the limited area model simulations at 16:00 UTC on the same day; 
 dropsondes with near-surface wind speeds below 3\,\unit{m\,s^{-1}} are filled in black. 
