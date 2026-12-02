@@ -96,6 +96,25 @@ print(f"Zero crossing altitude: {wvel_circle_sel_lmt_0:.3f} km")
 
 iwv_crit = 48.0  # kg/m^2
 
+iwv = ds_hamp_passiv_segment.IWV.dropna(dim="time")
+change = (iwv > iwv_crit).astype(int).diff(dim="time")
+enter_times = iwv.time.where(change == 1, drop=True)
+exit_times = iwv.time.where(change == -1, drop=True)
+
+print(f"Times entering ITCZ: {enter_times[-1].values}")
+print(f"Times exiting ITCZ: {exit_times[0].values}")
+
+ds_hamp_passiv_segment.IWV.plot()
+plt.axhline(iwv_crit, color="k", linestyle="--", label="ITCZ threshold")
+
+plt.axvline(enter_times[-1].values, color="k", linestyle="--", label="entering ITCZ")
+plt.axvline(exit_times[0].values, color="k", linestyle="-.", label="exiting ITCZ")
+
+at_edge = ds_hamp_passiv_segment.IWV.sel(time=slice(exit_times[0], enter_times[-1]))
+print(f"Mean IWV at the edge of the ITCZ: {at_edge.mean().values}")
+# %%
+
+
 ds_low_iwv = sondes_ds.where(sondes_ds.iwv < iwv_crit, drop=True)
 low_iwv_sondes_id = ds_low_iwv.vaisala_serial_id
 
@@ -277,8 +296,10 @@ cb = fig.colorbar(
     label=r"$Z_e$ / mm$^6$ m$^{-3}$",
 )
 
-ax_hamp.axhline(
-    wvel_circle_sel_lmt_max_alt, color="k", linestyle="--", linewidth=1, zorder=0
+ax_hamp.axvline(exit_times[0].values, color="k", linestyle="-", linewidth=1, zorder=30)
+
+ax_hamp.axvline(
+    enter_times[-1].values, color="k", linestyle="--", linewidth=1, zorder=30
 )
 
 
