@@ -102,16 +102,16 @@ gs = fig.add_gridspec(
     2, 2, height_ratios=[1.5, 1], width_ratios=[4, 1], hspace=0.15, wspace=0.4
 )
 
-ax_sat = fig.add_subplot(gs[0, 0], projection=ccrs.PlateCarree())
+ax_lam = fig.add_subplot(gs[0, 0], projection=ccrs.PlateCarree())
 ax_ds = fig.add_subplot(gs[0, 1])
 
 ax_hamp = fig.add_subplot(gs[1, :])
 
-base_map(coastline_kwargs={"color": "w"}, ax=ax_sat)
-im = egh.healpix_show(ds_lam_sel, ax=ax_sat, alpha=1.0, cmap="Greys_r")
+base_map(coastline_kwargs={"color": "w"}, ax=ax_lam)
+im = egh.healpix_show(ds_lam_sel, ax=ax_lam, alpha=1.0, cmap="Greys_r")
 
-ax_sat.apply_aspect()
-pos = ax_sat.get_position()
+ax_lam.apply_aspect()
+pos = ax_lam.get_position()
 
 pos_ds = ax_ds.get_position()
 ax_ds.set_position([pos_ds.x0, pos.y0, pos_ds.width, pos.height])
@@ -140,7 +140,7 @@ for s in flight["segments"]:
         time_plot_hamp_start = s["start"]
         time_plot_hamp_end = s["end"]
 
-    ax_sat.plot(
+    ax_lam.plot(
         tracks.lon.sel(time=t),
         tracks.lat.sel(time=t),
         c=kinds2color(s["kinds"]),
@@ -149,14 +149,14 @@ for s in flight["segments"]:
     )  # , label=s["name"])
 
 for k in ["circle", "straight_leg", "ec_track", "atr_coordination"]:
-    ax_sat.plot([], [], color=kinds2color(k), label=k)
+    ax_lam.plot([], [], color=kinds2color(k), label=k)
 
 
-ax_sat.set_xlabel("longitude / °")
-ax_sat.set_ylabel("latitude / °")
-ax_sat.spines[["right", "top"]].set_visible(False)
-ax_sat.set_title(flight_id)
-ax_sat.legend(
+ax_lam.set_xlabel("longitude / °")
+ax_lam.set_ylabel("latitude / °")
+ax_lam.spines[["right", "top"]].set_visible(False)
+ax_lam.set_title(flight_id)
+ax_lam.legend(
     loc="upper left",
     ncol=1,
     frameon=True,
@@ -275,10 +275,14 @@ ax_hamp.axvspan(
     alpha=0.25,
 )
 
-
 print(f"Mean IWV in circle segment: {cwv_circle_in_segment:.2f} kg/m^2")
 
 sns.despine()
+
+for ax, label, x in zip(
+    [ax_lam, ax_ds, ax_hamp], ["a)", "b)", "c)"], [-0.06, -0.3, -0.05]
+):
+    ax.set_title(label, loc="left", x=x, fontweight="bold")
 
 plt.savefig(
     f"{PROJECT_ROOT}/figures/figures_itcz_deep_convection.png", bbox_inches="tight"

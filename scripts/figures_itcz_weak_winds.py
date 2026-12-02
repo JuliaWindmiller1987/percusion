@@ -333,6 +333,12 @@ ax_wales.scatter(
 
 sns.despine()
 
+for ax, label, x in zip(
+    [ax_lam, ax_ds, ax_wales], ["a)", "b)", "c)"], [-0.06, -0.3, -0.05]
+):
+    ax.set_title(label, loc="left", x=x, fontweight="bold")
+
+
 plt.savefig(f"{PROJECT_ROOT}/figures/figures_itcz_doldrums.png", bbox_inches="tight")
 
 # %%

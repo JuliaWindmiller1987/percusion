@@ -137,7 +137,7 @@ gs = fig.add_gridspec(
 ax_lam = fig.add_subplot(gs[0, 0], projection=ccrs.PlateCarree())
 ax_ds = fig.add_subplot(gs[0, 1])
 
-ax_wales = fig.add_subplot(gs[1, :])
+ax_hamp = fig.add_subplot(gs[1, :])
 
 base_map(coastline_kwargs={"color": "k"}, ax=ax_lam)
 
@@ -232,7 +232,7 @@ im_wales = ds_wales_sel_segment["bsrgl"].plot(
     alpha=0.9,
     x="time",
     #    levels=np.arange(0, 81, 3),
-    ax=ax_wales,
+    ax=ax_hamp,
     cmap=cmap_wales,
     norm=colors.LogNorm(vmin=1, vmax=100),
     add_colorbar=False,
@@ -254,7 +254,7 @@ reflectivity_segment = reflectivity_segment.assign_coords(
 
 im_hamp = reflectivity_segment.plot(
     y="altitude",
-    ax=ax_wales,
+    ax=ax_hamp,
     label=f"IWV bin {bin}",
     cmap=cmap,
     norm=colors.LogNorm(vmin=1e-5, vmax=1e5),
@@ -262,9 +262,9 @@ im_hamp = reflectivity_segment.plot(
 )
 
 
-pos = ax_wales.get_position()
-ax_wales.set_position([pos.x0, pos.y0, pos.width * 0.82, pos.height])
-pos = ax_wales.get_position()
+pos = ax_hamp.get_position()
+ax_hamp.set_position([pos.x0, pos.y0, pos.width * 0.82, pos.height])
+pos = ax_hamp.get_position()
 
 cbar_width = 0.01
 cax_wv = fig.add_axes([pos.x1 + 0.015, pos.y0, cbar_width, pos.height])
@@ -277,7 +277,7 @@ cb = fig.colorbar(
     label=r"$Z_e$ / mm$^6$ m$^{-3}$",
 )
 
-ax_wales.axhline(
+ax_hamp.axhline(
     wvel_circle_sel_lmt_max_alt, color="k", linestyle="--", linewidth=1, zorder=0
 )
 
@@ -305,11 +305,17 @@ ax_ds.set_title(" ")
 ax_ds.set_ylim(ymin=0, ymax=13)
 ax_ds.set_xlim(xmin=-0.075, xmax=0.075)
 
-ax_wales.set_ylim(ymin=0.5, ymax=11)
+ax_hamp.set_ylim(ymin=0.5, ymax=11)
 
 # plt.suptitle(flight_id)
 
 sns.despine()
+
+for ax, label, x in zip(
+    [ax_lam, ax_ds, ax_hamp], ["a)", "b)", "c)"], [-0.06, -0.3, -0.05]
+):
+    ax.set_title(label, loc="left", x=x, fontweight="bold")
+
 
 plt.savefig(f"{PROJECT_ROOT}/figures/figures_itcz_outside.png", bbox_inches="tight")
 
