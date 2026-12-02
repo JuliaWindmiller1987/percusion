@@ -410,38 +410,3 @@ print(
 
 
 # %%
-start, end = PERIODS["East Atlantic"]
-iwv_period = iwv_hamp_orcestra.sel(time=slice(start, end))
-iwv_lat_daily_mean = iwv_period.groupby(groupers).mean()
-
-nsubplots = len(iwv_lat_daily_mean.day.values)
-fig, ax = plt.subplots(
-    nsubplots, 1, figsize=(8, nsubplots * 2), sharex=True, sharey=True
-)
-
-for i, day in enumerate(iwv_lat_daily_mean.day.values):
-
-    plt.sca(ax[i])
-
-    val_smoothed = gaussian_filter1d(
-        iwv_lat_daily_mean.sel(day=day).values,
-        sigma=sigma_bins,
-        axis=0,
-        mode="nearest",
-    )
-
-    plt.plot(
-        bins_lat_centers,
-        val_smoothed,
-        color=f"C{i}",
-        alpha=1,
-        linewidth=1,
-        zorder=10,
-        label=str(day)[0:10],
-    )
-
-    plt.axhline(cwv_threshold, **hlines_kwargs)
-
-    plt.title(f"East Atlantic: {str(day)[0:10]}")
-
-# %%
