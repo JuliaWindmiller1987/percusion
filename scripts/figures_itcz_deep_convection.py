@@ -131,10 +131,15 @@ segment_for_hamp = "circle_mid"
 for s in flight["segments"]:
     t = slice(s["start"], s["end"])
 
+    if "circle" in s["name"]:
+        zorder = 10
+    else:
+        zorder = 5
+
     linestyle = "-"
 
     if s["name"] in ["circle_south", "circle_north"]:
-        linestyle = "--"
+        linestyle = (0, (1, 0.8))
 
     if s["name"] == segment_for_hamp:
         time_plot_hamp_start = s["start"]
@@ -146,6 +151,7 @@ for s in flight["segments"]:
         c=kinds2color(s["kinds"]),
         linestyle=linestyle,
         linewidth=3.0,
+        zorder=zorder,
     )  # , label=s["name"])
 
 for k in ["circle", "straight_leg", "ec_track", "atr_coordination"]:

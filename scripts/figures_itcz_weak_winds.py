@@ -310,8 +310,8 @@ for t in specMACS_start_times:
         -0.1,
         0.0,
         color="k",
-        alpha=0.25,
-        linewidth=2.0,
+        alpha=1,
+        linewidth=1.0,
         clip_on=False,
     )
 

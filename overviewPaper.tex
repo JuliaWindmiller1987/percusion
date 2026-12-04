@@ -355,6 +355,7 @@ This section showcases the observations from the 23 PERCUSION research flights d
 We start by showing that the research flights sampled the Atlantic ITCZ, including its centre, edges and adjacent subsiding regions. To this end, we examine the sampling relative to the moist margin, defined by the 48\,\unit{mm} CWV contour, and the interior of the ITCZ, defined by CWV values exceeding 48\,\unit{mm}. We then show that the observations capture the transition from subsiding to ascending conditions and from infrequent to frequent deep convection, corresponding to the transition from outside to inside the ITCZ.
 
 \subsubsection{Sampling in moisture space}
+\label{subsec:cwv_space}
 
 \begin{figure}
 \centering
@@ -398,14 +399,16 @@ Finally, the close agreement between the CWV distributions derived from dropsond
     \centering
     \includegraphics[width=\linewidth]{figures/itcz_cwv_space.pdf}
     % TODO (figure): SST vs CWV if available.
-    \caption{ITCZ in moisture space. (a) Cloud occurrence frequency from the HAMP radar (yellow to brown), relative humidity from WALES (blue) and frequency of stereoscopically derived cloud-top heights from specMACS (black contours: dotted 0.01\%, dashed 0.02\%, solid 0.04\%). (b) Upwelling longwave radiation flux (ULRF) from BACARDI and ice water path (IWP) from the HAMP passive radiometers, for all measurements (solid) and for measurements collected north of 12\,\unit{^{\circ}N} in the eastern basin (dotted). (c) Moist static energy from individual dropsondes (colours) and streamfunction computed from the dropsonde circles sorted by CWV (black contours; interval 1\,\unit{g\,m^{-2}\,s^{-1}}; the cross marks the maximum).}
+    \caption{ITCZ in moisture space. (a) Cloud occurrence frequency from the HAMP radar (yellow to brown), relative humidity from WALES (blue) and frequency of cloud-top heights from specMACS (black contours: dotted 0.01\%, dashed 0.02\%, solid 0.04\%). (b) Upwelling longwave radiation flux (ULRF) from BACARDI and ice water path (IWP) from the HAMP passive radiometers, for all measurements (solid) and for measurements collected north of 12\,\unit{^{\circ}N} in the eastern basin (dotted). (c) Moist static energy from individual dropsondes (colours) and streamfunction computed from the dropsonde circles sorted by CWV (black contours; interval 1\,\unit{g\,m^{-2}\,s^{-1}}; the cross marks the maximum).}
     \label{fig:itcz_cwv}
 \end{figure}
 
 The previous section showed that our measurements span a broad range of CWV, from the dry regions adjacent to the ITCZ, across its moist margins, into its moist interior. We now ask whether this sampling also captures the transition from the dry, subsiding environment to the moist, ascending ITCZ. To this end, we examine the measurements in moisture space rather than averaging them by latitude: because CWV provides a dynamical definition of the moist tropics, deep convection is expected to be confined to high CWV even when the ITCZ widens, shifts meridionally or breaks up into more complex structures.
 
-Figure~\ref{fig:itcz_cwv} shows how cloudiness, humidity, radiation, and the large-scale circulation change across this transition. Cloud occurrence frequency (Fig.~\ref{fig:itcz_cwv}a) is estimated as the fraction of HAMP radar observations with an equivalent radar reflectivity factor exceeding $10^{-5}$\,\unit{mm^{6}\,m^{-3}}. Relative humidity outside clouds is calculated from the water vapour number density measured by WALES, the temperature from the meteorological analysis included in the WALES product, and the Bolton formulation of the saturation vapour pressure over liquid water. Figure~\ref{fig:itcz_cwv}b shows upwelling longwave radiation flux (ULRF) from BACARDI and ice water path (IWP) from the HAMP passive radiometers. 
-\textbf{To do: add specMACS description.}
+Figure~\ref{fig:itcz_cwv} shows how cloudiness, humidity, radiation, and the large-scale circulation change across this transition. Cloud occurrence frequency (Fig.~\ref{fig:itcz_cwv}a) is estimated as the fraction of HAMP radar observations with an equivalent radar reflectivity factor exceeding $10^{-5}$\,\unit{mm^{6}\,m^{-3}}. Relative humidity outside clouds is calculated from the water vapour number density measured by WALES, the temperature from the meteorological analysis included in the WALES product, and the Bolton formulation of the saturation vapour pressure over liquid water. 
+\textbf{To do: check specMACS description.}
+In addition, Fig.~\ref{fig:itcz_cwv}a shows the frequency of stereoscopically derived cloud-top heights from specMACS measurements using a stereographic approach \citep{kollingAircraftbasedStereographicReconstruction2019,volkmerConsiderationCloudMotion2024}.
+Figure~\ref{fig:itcz_cwv}b shows upwelling longwave radiation flux (ULRF) from BACARDI and ice water path (IWP) from the HAMP passive radiometers. 
 All quantities in Fig.~\ref{fig:itcz_cwv}a and b are averaged in 1\,\unit{mm} CWV bins, using the CWV measured by HAMP, between 44 and 62\,\unit{mm}, the 10th and 90th percentiles of the observed CWV distribution.
 
 
@@ -467,7 +470,8 @@ Each snapshot is accompanied by output from 1.25\,km ICON limited-area simulatio
 \end{figure}
 
 
-Figure~\ref{fig:at_edge_of_itcz}a shows flight \textit{HALO-20240822a}, whose track largely follows the generic strategy outlined in Sect.~\ref{sec:campaign_design}: three large dropsonde circles placed at or near the edges of the high-CWV region, and two (rather than one) smaller circles flown in coordination with the ATR. The overall CWV field during that day was more complex than a single band of high CWV. In the west, the LAM simulations suggest a narrow region of low CWV embedded within an otherwise well-defined band of high CWV (also supported by satellite imagery, not shown), while in the east -- where the flight took place -- both HAMP and the LAM simulations show two distinct regions of high CWV: one associated with the ITCZ, and one further north. An additional region of high CWV north of the ITCZ was a common occurrence during the campaign and appeared to be related to African easterly waves. 
+Figure~\ref{fig:at_edge_of_itcz}a shows flight \textit{HALO-20240822a}, whose track largely follows the generic strategy outlined in Sect.~\ref{sec:campaign_design}: three large dropsonde circles placed at or near the edges of the high-CWV region, and two (rather than one) smaller circles flown in coordination with the ATR. The overall CWV field during that day was more complex than a single band of high CWV. In the west, the LAM simulations suggest a narrow region of low CWV embedded within an otherwise well-defined band of high CWV (also supported by satellite imagery, not shown), while in the east -- where the flight took place -- both HAMP and the LAM simulations show two distinct regions of high CWV: one associated with the ITCZ, and one further north. 
+As noted in Sect.~\ref{subsec:cwv_space}, an additional region of high CWV north of the ITCZ was a common occurrence during the campaign. 
 
 Figures~\ref{fig:at_edge_of_itcz}b, c, and d focus on the dropsonde circle flown at the ITCZ edge in coordination with the ATR. Despite its smaller radius (70\,\unit{km} rather than the standard 130\,\unit{km}), CWV within the circle varied from 46.9\,\unit{mm} in the north to 58.6\,\unit{mm} in the south. Such sharp CWV gradients are often associated with deep convection; here, however, vertical motion was weak throughout the circle (Fig.~\ref{fig:at_edge_of_itcz}b), and the little convective activity present was confined to below about 2\,\unit{km} (Fig.~\ref{fig:at_edge_of_itcz}c). CWV remained above the 48\,\unit{mm} threshold for most of the circle, except for a period of about five minutes during which it repeatedly fluctuated around it (between the vertical lines in Fig.~\ref{fig:at_edge_of_itcz}c and d).
 \textbf{Add a sentence or two on the aerosol and brightness temperature measurements here?}
@@ -483,42 +487,39 @@ Together, the vertical velocity, cloud, and aerosol distributions point to an in
 \sbox{\itczedgebox}{\includegraphics[width=0.8\linewidth]{figures/figures_itcz_deep_convection.png}}
 \usebox{\itczedgebox}\\[4pt]
 \includegraphics[width=0.8\linewidth]{figures/PERCUSION_20240903_VELOX_Pushbroom_F1_1510_1520_cut.png}
-% TODO: replace (a) LAM outgoing SW with LAM OLR (including caption!);
-% FYI: congestus layer in (c)
-\caption{\textbf{Please note: this figure is still work in progress!} Example of a flight with deep convection in the centre of the ITCZ (flight ID HALO-20240903a). (a) Outgoing shortwave radiation from Limited Area Model (LAM) simulations, with flight-segmentation elements shown in different colours (see legend). For the central ITCZ circle: (b) vertical velocity profile; (c) radar reflectivity from HAMP and relative humidity profiles from WALES.
+\caption{\textbf{Please note: this figure is still work in progress!} Example of a flight with deep convection in the centre of the ITCZ (flight ID HALO-20240903a). (a) Outgoing shortwave radiation from Limited Area Model (LAM) simulations, with flight-segmentation elements shown in different colours (see legend). For the central ITCZ circle (solid line): (b) vertical velocity profile; (c) radar reflectivity from HAMP and relative humidity profiles from WALES.
 Light grey line indicates the time period showing VELOX measurements in (d). (d) Ten-minute inset of two-dimensional brightness temperature measured by VELOX in the 7.7--12.0\,\unit{\mu m} channel.}
 \label{fig:deep_conv_itcz}
 \end{figure}
 
 
-Focusing on the centre rather than the edge of the ITCZ, Fig.~\ref{fig:deep_conv_itcz} shows some of the measurements collected during flight \textit{HALO-20240903a}, based in Sal, on 3 September 2024. Here, we focus in particular on the dropsonde circle flown in the centre of the region of high column water vapour (solid turquoise line in Fig.~\ref{fig:deep_conv_itcz}a). The mean CWV for this circle is high, at 59.61\,\unit{mm}. The flight track in Fig.~\ref{fig:deep_conv_itcz}a is coloured by flight segment (straight legs, circles, and the EarthCARE ground track, which are not mutually exclusive -- see Sect.~\ref{sec:implementation}). It consisted of a mostly straight connection (straight\_leg) between Sal and the EarthCARE ground track (ec\_track), three circles (circles) placed at the margins and centre of the ITCZ, and a coordination circle with the ATR (atr\_coordination).
+Focusing on the centre rather than the edge of the ITCZ, Fig.~\ref{fig:deep_conv_itcz} shows some of the measurements collected during flight \textit{HALO-20240903a}, based in Sal, on 3 September 2024. Here, we focus in particular on the dropsonde circle flown in the centre of the region of high column water vapour (solid turquoise line in Fig.~\ref{fig:deep_conv_itcz}a). The mean CWV for this circle is high, at 59.6\,\unit{mm}. The flight track in Fig.~\ref{fig:deep_conv_itcz}a is coloured by flight segment (straight legs, circles, and the EarthCARE ground track, which are not mutually exclusive -- see Sect.~\ref{sec:implementation}). It consisted of a mostly straight connection (straight\_leg) between Sal and the EarthCARE ground track (ec\_track), three circles (circles) placed at the margins and centre of the ITCZ, and a coordination circle with the ATR (atr\_coordination).
 
 Flight \textit{HALO-20240903a} is the flight shown in Fig.~\ref{fig:generic_flight_east}, where the satellite image already shows convection near the centre of the ITCZ. The LAM simulation captures this as a region of high outgoing shortwave radiation, indicating the presence of convective clouds (Fig.~\ref{fig:deep_conv_itcz}a). The radar measurements during the circle reveal convection of different types and life stages: congestus, local deep convection, and detached anvils (Fig.~\ref{fig:deep_conv_itcz}c). Although the frequent high clouds limited how much of the column WALES could observe, the measurements above cloud top show an imprint of the convection on the humidity field, for example the moist layer above the cloud at around 15:25\,UTC.
 
 As expected, the dropsonde-derived vertical velocity indicates mean ascent within the circle (Fig.~\ref{fig:deep_conv_itcz}b), peaking at more than 5\,\unit{cm\,s^{-1}} near 10\,\unit{km} -- considerably stronger than at the ITCZ edge (Fig.~\ref{fig:at_edge_of_itcz}b). The profile, however, cannot be described by a canonical vertical motion profile associated with deep convection: a lower-tropospheric layer of ascent up to about 4\,\unit{km} is separated from the upper-tropospheric peak by a layer of near-zero vertical velocity between 4 and 6\,\unit{km}. One interpretation is that the lower branch reflects the congestus and the upper branch the deep convection and its anvils, consistent with the mix of convective stages seen by the radar. Thus, even where the ITCZ matches the conventional picture -- high CWV, local deep convection and mean ascent (see also Fig.~\ref{fig:itcz_cwv}) -- its mesoscale vertical motion can be more complex than expected. 
+\textbf{Comment on VELOX measurements}
 
 \subsubsection{Wind-still ITCZ}
 Figure~\ref{fig:weak_winds} shows flight \textit{HALO-20240907a} on 7 September 2024, which took place over the western Atlantic and was based in Barbados. As in the previous case, three large dropsonde circles were placed along the EarthCARE track to sample the structure of the ITCZ; however, the longer transit to the track meant that only a single north--south crossing could be flown. No coordination circle was flown with either the ATR, which remained in the eastern Atlantic throughout the campaign, or the RV METEOR, which was not yet within reach.
 
-As in Section~\ref{sec:cloudy_itcz}, we here focus on the dropsonde circle flown in the centre of the ITCZ. CWV in this circle is comparably high, at 60.16\,\unit{mm}, yet both the vertical velocity profile -- close to zero up to about 5\,\unit{km} -- and the radar reflectivity indicate very little convective activity: no convection extended throughout the column, and what did occur remained largely confined below about 7\,\unit{km}.
+As in Section~\ref{sec:cloudy_itcz}, we here focus on the dropsonde circle flown in the centre of the ITCZ. CWV in this circle is comparably high, at 60.2\,\unit{mm}, yet both the vertical velocity profile -- close to zero up to about 5\,\unit{km} -- and the radar reflectivity indicate little convective activity: no convection extended throughout the column, and what did occur remained largely confined below about 7\,\unit{km}.
 
-Rather than deep convection, the centre of the ITCZ on this flight was characterised by an extended region of low surface winds, consistent with doldrums conditions. The dropsonde-derived mean wind speed in the lowest 100\,\unit{m} is 2.5\,\unit{m\,s^{-1}}, below the commonly used doldrums threshold of 3\,\unit{m\,s^{-1}}; indeed, 9 of the 13 dropsondes released in the circle measured near-surface wind speeds below this threshold. This is also consistent with the LAM simulation, which shows extended regions of low wind speed across the ITCZ on that day. 
+Rather than deep convection, the centre of the ITCZ on this flight was characterised by an extended region of low surface winds, consistent with doldrums conditions. The dropsonde-derived mean wind speed in the lowest 100\,\unit{m} is 2.5\,\unit{m\,s^{-1}}, below the commonly used doldrums threshold of 3\,\unit{m\,s^{-1}}. Individually, five of the dropsondes released along the circular flight track (and three of the dropsondes released on the straight leg crossing the centre) measured near-surface wind speeds below this threshold. 
 
 Low surface wind speeds were also evident in the specMACS measurements. Using a newly developed retrieval, specMACS can, under suitable conditions, estimate surface wind speed from the specular reflection of sunlight on the ocean surface: lower wind speeds produce a smoother sea surface and thus a more pronounced specular reflection. This is illustrated by the two near-cloud-free specMACS images in Fig.~\ref{fig:weak_winds}d: the image taken at 16:06:29 UTC shows comparatively weak specular reflection, corresponding to a retrieved wind speed of 3.5\,\unit{m\,s^{-1}}, while the image at 16:56:29 UTC shows a far more pronounced reflection, corresponding to a retrieved wind speed below 1.0\,\unit{m\,s^{-1}}.
 
 Convective activity in the centre of the ITCZ was limited but not absent. A further specMACS RGB image, taken at 16:16:03 UTC, shows one of the convective clouds that reached up to about 7\,\unit{km} altitude; the accompanying specMACS retrievals in Fig.~\ref{fig:weak_winds}d illustrate its macro- and microphysical properties. 
-The cloud top heights are derived using a stereographic approach \citep{kollingAircraftbasedStereographicReconstruction2019,volkmerConsiderationCloudMotion2024}.
-Liquid cloud properties in terms of the effective droplet size and width of the cloud droplet size distribution (in particular effective radius (reff) and effective variance (veff)) are derived from polarised measurements of the cloudbow \citep{portgeHighspatialresolutionRetrievalCloud2023}.
-Since the microphysics retrieval requires the observation of cloud targets under scattering angles of $135 ^{\circ}$ to $165 ^{\circ}$, the reff and veff are derived only for parts of the image. 
-The large cloud-top effective radii (reff between about 15\,\unit{\mu m} and 30\,\unit{\mu m}) and broad droplet size distributions (large veff) hint at the presence of rain beneath, consistent with the radar measurements at the time the image was taken.
-
+The cloud top heights are derived using a stereographic approach, see also Fig.~\ref{fig:itcz_cwv}.
+Liquid cloud properties in terms of the effective droplet size and width of the cloud droplet size distribution (in particular effective radius and effective variance) are derived from polarised measurements of the cloudbow \citep{portgeHighspatialresolutionRetrievalCloud2023}.
+Since the microphysics retrieval requires the observation of cloud targets under scattering angles of $135 ^{\circ}$ to $165 ^{\circ}$, the effective radii and effective variances are derived only for parts of the image. 
+The large cloud-top effective radii (between about 15\,\unit{\mu m} and 30\,\unit{\mu m}) and broad droplet size distributions (large effective variance) hint at the presence of rain beneath, consistent with the radar measurements at the time the image was taken.
 
 \begin{figure}
 \centering
 \sbox{\itczedgebox}{\includegraphics[width=0.8\linewidth]{figures/figures_itcz_doldrums.png}}
 \usebox{\itczedgebox}\\[4pt]
 \includegraphics[width=0.7\linewidth]{figures/specMACS_20240907a.png}
-% TODO (figure): colour bar for surface wind speed and/or 3 m s-1 isoline in (a); zero line in (b); mark times of doldrums dropsondes along the time axis of (c).
 \caption{\textbf{Please note: this figure is still work in progress!} Example of a flight with wind-still conditions in the centre of the ITCZ (flight ID HALO-20240907a). 
 (a) HALO flight track (black line) and dropsonde locations (black circles) for the flight on 7 September 2024. 
 The background shows horizontal surface wind speed from the limited area model simulations at 16:00 UTC on the same day; 
@@ -526,7 +527,8 @@ dropsondes with near-surface wind speeds below 3\,\unit{m\,s^{-1}} are filled in
 For the central ITCZ circle: (b) vertical velocity profile; (c) relative humidity from WALES and radar reflectivity from HAMP. 
 Black triangles mark the launch times of dropsondes released during the circle with $\overline{u}_{0\text{--}100\,\mathrm{m}} < 3$\,m\,s$^{-1}$.
 Three vertical lines mark the times of the three specMACS images shown in panel (d). 
-(d) Three specMACS images from the central ITCZ circle: two under near-cloud-free conditions, illustrating differences in specular reflection with surface wind speed, and one under high cloud cover, showcasing different microphysical retrievals.}
+% TODO: properly include these snapshots
+(d) Three specMACS images from the central ITCZ circle: two under near-cloud-free conditions, illustrating differences in specular reflection with surface wind speed, and one under high cloud cover, showing retrievals of cloud top height, effective radius (reff) and effective variance (veff).}
 \label{fig:weak_winds}
 \end{figure}
 
@@ -547,10 +549,13 @@ One of the questions that motivated the campaign was whether the energy export b
 
 Like any campaign overview, this paper does not answer these questions but provides the basis for addressing them. We have described the questions that guided the data collection, the data themselves, and how to access them, use the flight segmentation, and find further information on the campaign website. Although the observations are limited to a single region and season, their close links to EarthCARE, the limited-area simulations and global storm-resolving models should allow the results to be extrapolated to other regions and periods. We hope these data to be useful for a broad range of questions, not only for evaluating models and satellite retrievals, but above all for testing hypotheses about the impact and drivers of mesoscale structures in the deep tropics. Together with the GATE observations collected fifty years earlier, they also provide a rare opportunity to test hypotheses about how the tropical atmosphere responds to a changing climate.
 
-%\dataavailability{TEXT} 
-%% TODO: PERCUSION data are distributed via IPFS and the ORCESTRA Data Browser
-%% Data Browser and the relevant DOIs once these are finalised.
-%% Add statement on how to access VELOX and specMACS data, which are not yet publicly available.
+\dataavailability{
+    %% TODO: 
+    %% Improve this description--at the moment only a placeholder.
+    %% Data Browser and the relevant DOIs once these are finalised.
+    %% Add statement on how to access VELOX and specMACS data, which are not yet publicly available.
+    PERCUSION data are distributed via IPFS and the ORCESTRA Data Browser.} 
+
 
 %% \codeavailability{}
 %% TODO: Add link to public git repository with code; Make a tag befor submission and add here.
