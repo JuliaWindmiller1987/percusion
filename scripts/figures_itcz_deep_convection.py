@@ -210,6 +210,8 @@ im_hamp = reflectivity_segment.plot(
     add_colorbar=False,
 )
 
+ax_hamp.set_ylabel("height / km")
+
 pos = ax_hamp.get_position()
 ax_hamp.set_position([pos.x0, pos.y0, pos.width * 0.82, pos.height])
 pos = ax_hamp.get_position()
