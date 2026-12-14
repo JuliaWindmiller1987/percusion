@@ -52,7 +52,6 @@
 \Author[D]{Christian}{Heske}
 \Author[M]{Cathy}{Hohenegger}
 \Author[F,M]{Wei-Ting}{Hsiao}
-\Author[L]{Evelyn}{Jäkel}
 \Author[M]{Friedhelm}{Jansen}
 \Author[V]{Suelly}{Katiza}
 \Author[M]{Daniel}{Klocke}
@@ -74,24 +73,24 @@
 \Author[M]{Divya Sri}{Praturi}
 \Author[M]{René}{Redler}
 \Author[M]{Marius}{Rixen}
-\Author[H]{Nina}{Robbins-Blanch}
+\Author[H,I]{Nina}{Robbins-Blanch}
 \Author[P]{Nicolas}{Rochetin}
 \Author[L]{Sophie}{Rosenburg}
 \Author[C]{Daniel}{Rowe}
 \Author[E]{Alessandro}{Savazzi}
 \Author[L]{Michael}{Schäfer}
-\Author[M]{Luca}{Schmidt}
+\Author[M,S]{Luca}{Schmidt}
 \Author[L]{Patrizia}{Schoch}
 \Author[M]{Jairo}{Segura Bermudez}
 \Author[A]{Martin S.}{Singh}
 \Author[T]{Annett}{Skupin}
-\Author[U]{Anja}{Stallmach}
+\Author[D,U]{Anja}{Stallmach}
 \Author[U,d]{Anna}{Weber}
 \Author[F]{Allison A.}{Wing}
-\Author[M]{Marius}{Winkler}
+\Author[M,I]{Marius}{Winkler}
 \Author[D]{Martin}{Wirth}
 \Author[L]{Kevin}{Wolf}
-\Author[M]{Yuting}{Wu}
+\Author[M, k]{Yuting}{Wu}
 \Author[U,D]{Sabrina}{Zechlau}
 \Author[U]{Tobias}{Zinner}
 \Author[X]{Martin}{Z{\"o}ger}
@@ -104,13 +103,15 @@
 \affil[P]{Laboratoire de Météorologie Dynamique/IPSL, Sorbonne Université, École Normale Supérieure, École Polytechnique, CNRS, Paris, France}
 \affil[T]{Leibniz Institute for Tropospheric Research (TROPOS), Leipzig, Germany}
 \affil[K]{Deutsches Klimarechenzentrum GmbH (DKRZ), Hamburg, Germany}
+\affil[k]{now at: Deutsches Klimarechenzentrum GmbH (DKRZ), Hamburg, Germany}
 \affil[C]{Caribbean Institute for Meteorology and Hydrology (CIMH), Bridgetown, Barbados}
-\affil[V]{Instituto Nacional de Meteorologia e Geofísica (INMG), Sal, Cabo Verde}
+\affil[V]{Department of Geoscience and Remote Sensing, Delft University of Technology, Delft, the Netherlands}
 \affil[F]{Department of Earth, Ocean and Atmospheric Science, Florida State University, Tallahassee, FL, USA}
 \affil[A]{ARC Centre of Excellence for the Weather of the 21st Century and School of Earth, Atmosphere and Environment, Monash University, Clayton, Victoria, Australia}
 \affil[I]{Institute of Meteorology and Climate Research Troposphere Research (IMKTRO), Karlsruhe Institute of Technology (KIT), Karlsruhe, Germany}
 \affil[N]{Institute for Astronomy, Astrophysics, Space Applications and Remote Sensing, National Observatory of Athens, Athens, Greece}
 \affil[E]{Department of Geoscience and Remote Sensing, Delft University of Technology, Delft, the Netherlands}
+\affil[S]{University of St Andrews, St Andrews, United Kingdom}
 \affil[X]{Flight Experiments, Measurement and Sensor Technology, German Aerospace Center (DLR), Oberpfaffenhofen, Germany}
 \affil[Z]{Lycée Baimbridge, Les Abymes, Guadeloupe, France}
 \affil[d]{now at: Deutsches Zentrum für Luft- und Raumfahrt, Institut für Physik der Atmosphäre, Oberpfaffenhofen, Germany}
@@ -134,7 +135,7 @@
 
 
 \begin{abstract}
-Mesoscale structures in the tropical atmosphere, from cloud clusters to regions of weak surface winds, are thought to influence the tropical energy budget and circulation, yet remain difficult to observe comprehensively. Here, we present the PERCUSION campaign, which in August and September 2024 used the German High Altitude and Long Range Research Aircraft (HALO), configured as a flying cloud observatory, to sample the Atlantic Intertropical Convergence Zone (ITCZ) and its adjacent subsiding regions. During 23 research flights, based first in the eastern Atlantic (Sal, Cabo Verde) and then in the western Atlantic (Barbados), HALO followed a generic flight strategy: circular flight paths with regular dropsonde releases were placed at the edges and in the centre of the ITCZ, identified as the region of high column water vapour (CWV). Of the 90 dropsonde circles, 87 yielded profiles of area-averaged vertical velocity. The observations span the full transition from the dry, subsiding regions outside the ITCZ to the moist, ascending regions inside it. To demonstrate the scientific potential of the data, three case studies were analysed illustrating the substantial day-to-day variability of the ITCZ's mesoscale structure, including a day on which high CWV coincided with little deep convection in the ITCZ centre. The resulting dataset provides a benchmark for testing theories and for evaluating satellite retrievals and storm-resolving simulations.
+Mesoscale structures in the tropical atmosphere, from cloud clusters to regions of weak surface winds, are thought to influence the tropical energy budget and circulation. Yet these structures remain difficult to observe comprehensively. Here, we present the PERCUSION campaign, which in August and September 2024 used the German High Altitude and Long Range Research Aircraft (HALO), configured as a flying cloud observatory, to sample the Atlantic Intertropical Convergence Zone (ITCZ) and its adjacent subsiding regions. During 23 research flights, based first in the eastern Atlantic (Sal, Cabo Verde) and then in the western Atlantic (Barbados), HALO followed a targeted flight strategy: circular flight paths with regular dropsonde releases were placed at the edges and in the centre of the ITCZ, identified as the region of high column water vapour (CWV). Of the 90 dropsonde circles, 87 yielded profiles of area-averaged vertical velocity. The observations span the full transition from the dry, subsiding regions outside the ITCZ to the moist, ascending regions inside it. To demonstrate the scientific potential of the data, three case studies were analysed illustrating the substantial day-to-day variability of the ITCZ's mesoscale structure, including a day on which high CWV coincided with little deep convection in the ITCZ centre. The resulting dataset provides a benchmark for testing theories and for evaluating satellite retrievals and storm-resolving simulations.
 % TODO: include more on ocean depending on VELOX.
 \end{abstract}
 
@@ -149,20 +150,20 @@ The Global Atmospheric Research Program (GARP) Atlantic Tropical Experiment (GAT
 It set out to ``explore the mechanism by which solar heat stored in the tropical oceans drives the global circulation of the atmosphere, and to incorporate this mechanism into numerical models'' \citep{kuettnerGeneralDescriptionCentral1974}.
 A key motivation of GATE was the recognition that deep convective clouds, while being fundamental to the tropical circulation \citep{riehlHeatBalanceEquatorial1958}, ``slip through the mesh'' of the synoptic-scale observing network \citep{kuettnerGeneralDescriptionCentral1974}.
 To analyse the effect of deep convective clouds, or smaller-scale weather systems, on the large-scale circulation was therefore one of the primary objectives.
-The results of GATE revealed that convective and large-scale processes are not well separated, but rather complex structures on the mesoscale exist that need to be accounted for \citep{houzejr.ConvectionGATE1981}.
+The results of GATE revealed that convective and large-scale processes are not well separated, but that rather complex structures on the mesoscale exist that need to be accounted for \citep{houzejr.ConvectionGATE1981}.
 Despite these findings, the assumption that small and large spatial scales can be clearly separated has remained a central tenet of the theoretical understanding of tropical climate, as encapsulated by model parameterisations of convection that largely neglect mesoscale processes governing convective organisation.
 This framework has captured many aspects of anthropogenic climate change.
-However, increasing regional discrepancies between observed and simulated changes have renewed attention on mesoscale processes and their coupling to both small and large scales \citep{shawOtherClimateCrisis2025}.
+However, increasing regional discrepancies between observed and simulated changes have renewed the attention on mesoscale processes and their coupling to both small and large scales \citep{shawOtherClimateCrisis2025}.
 
 Fifty years after the completion of GATE, the Organized Convection and EarthCARE Studies over the Tropical Atlantic (ORCESTRA) campaign \citep{stevensORCESTRAOrganizedConvection2026} returned to the tropical Atlantic, focusing on mesoscale structures and the processes that govern their formation and evolution.
-Taking place from August to September 2024, the campaign involved three research aircraft (\textit{citeBony}), a research vessel \citep{klocke40DaysNights2026} and two ground-based observatories \citep{winklerRAPSODIRadiosondeAtmospheric2026}. 
+Taking place from August to September 2024, the campaign involved three research aircrafts (\textit{citeBony}), a research vessel \citep{klocke40DaysNights2026} and two ground-based observatories \citep{winklerRAPSODIRadiosondeAtmospheric2026}. 
 % TODO: add Sandrine's paper once available
-It also coordinated measurements with the Earth Cloud, Aerosol and Radiation Explorer (EarthCARE) satellite \citep{illingworthEarthCARESatelliteNext2015, wehrEarthCAREMissionScience2023}, whose launch was coordinated with the ORCESTRA field activities.
-Together, these platforms sampled the Atlantic Intertropical Convergence Zone (ITCZ) and the adjacent regions of subsidence from the deep ocean through the stratosphere.
+It also coordinated measurements with the Earth Cloud, Aerosol and Radiation Explorer (EarthCARE) satellite \citep{illingworthEarthCARESatelliteNext2015, wehrEarthCAREMissionScience2023}, whose commissioning phase was coordinated with the ORCESTRA field activities.
+Together, these platforms sampled the Atlantic Intertropical Convergence Zone (ITCZ) and the adjacent regions of subsidence from the deep ocean through to the stratosphere.
 
 ORCESTRA comprised eight sub-campaigns.
 This paper summarises PERCUSION (Persistent EarthCARE Underflight Studies of the Intertropical Convergence Zone and Organised Convection), the sub-campaign that utilised the German High Altitude and Long Range Research Aircraft (HALO).
-The instrumentation of HALO was designed to resemble that of EarthCARE, and the calibration and validation of EarthCARE were a central component of PERCUSION.
+The instrumentation of HALO was designed to resemble that of EarthCARE \citep{stevensHighAltitudeLongRangeAircraft2019}, and the calibration and validation of EarthCARE products were central components of PERCUSION.
 This part of PERCUSION, including dedicated research flights in the extratropics, is described by \cite{grossPersistentEarthCAREUnderflight2026}.
 Here, we focus on the research flights in and around the ITCZ conducted as part of ORCESTRA.
 During ORCESTRA, HALO provided vertically resolved ``snapshots'' of the mesoscale structure of the atmospheric circulation and thermodynamic state of the ITCZ.
@@ -170,10 +171,10 @@ This was enabled by its high-altitude and long-range capabilities, together with
 
 The observations collected during PERCUSION provide a benchmark not only for satellite observations but also for limited-area and global storm-resolving models \citep[e.g.,][]{Klocke2017a, satohGlobalCloudResolvingModels2019, fievetTropicalConvectionStormresolving2026}.
 The close link to both satellite measurements and modelling efforts contributes to the calibration and validation of satellite data and models.
-It also enables the results to be extrapolated beyond the campaign period and study region, a common challenge in targeted field campaigns.
+The open access to all data enables the results to be extrapolated beyond the campaign period and study region, a common challenge in targeted field campaigns.
 
 The scientific questions at the heart of the PERCUSION campaign focus on how strongly the ``inner life'' of the Atlantic ITCZ \citep{windmillerInnerLifeAtlantic2024} shapes its outer life.
-More specifically, we examine how mesoscale structures of clouds, precipitation, surface winds, humidity, and aerosol particles impact the energy flows, both radiative and through the atmospheric circulation, in the deep tropics.
+More specifically, we examine how mesoscale structures of clouds, precipitation, surface winds, humidity, and aerosol particles impact the energy flows, both in terms of radiation and through the atmospheric circulation, in the deep tropics.
 
 One pathway through which mesoscale structures affect energy flows is by modifying cloud properties and the associated vertical motion profiles.
 Top-heavy vertical motion profiles, such as those produced by mesoscale convective systems, export energy more efficiently than bottom-heavy profiles, such as those associated with isolated deep convective cells \citep[e.g.,][]{Houze2004}.
@@ -197,7 +198,7 @@ On yet smaller spatial scales, clouds can trigger the formation of new convectio
 Other processes have been argued to drive enhanced convection at the edges of the deep tropics \citep{masunagaRadiativeInvigorationTropical2018, masunagaEdgeIntensificationEastern2023}.
 Assessing the relative importance of these mechanisms in the real atmosphere remains an open challenge \citep{mullerSpontaneousAggregationConvective2022}.
 
-To this end, PERCUSION collected data from the interior and margins of the Atlantic ITCZ, as well as from the surrounding regions of subsidence, first near Sal in the Republic of Cabo Verde in the eastern basin, and later east of Barbados in the western basin. Rather than targeting individual cloud systems, the flights were designed to sample across the ITCZ around locations defined by EarthCARE overpasses (Sect.~\ref{sec:campaign_design}).
+To this end, PERCUSION collected data from the interior and margins of the Atlantic ITCZ, as well as from the surrounding regions of subsidence, first near Sal in the Republic of Cabo Verde in the eastern basin, and later east of Barbados in the western basin. Rather than targeting individual cloud systems, the flights were designed to sample across the ITCZ along locations defined by EarthCARE overpasses (Sect.~\ref{sec:campaign_design}).
 
 A particular focus of PERCUSION was the measurement of quantities central to the tropical energy budget that are rarely accessible observationally. These include profiles of vertical motion derived from dropsonde circles \citep{bonyMeasuringAreaAveragedVertical2019, gloecknerBEACHBarbadosEastern2026}, which constrain the overturning circulation of the tropical atmosphere, and direct observational estimates of convective entrainment, one of the most important yet poorly observed processes shaping convection and its environment \citep{sherwoodSpreadModelClimate2014}. PERCUSION also collected detailed observations of tropical ice clouds, including their microphysical properties and integrated quantities such as ice water path, to quantify their radiative feedback, which remains a major uncertainty in climate projections \citep{sherwoodAssessmentEarthClimate2020}.
 Many of these measurements rely on retrieval techniques and analysis methods that were further developed during and after the campaign, and the resulting datasets are being distributed using new approaches designed to facilitate community access and cross-platform analysis.
@@ -215,16 +216,16 @@ The central idea was to sample the structure of the ITCZ in an ITCZ-based refere
 
 
 A summary of rules used for flight planning, together with an example flight, is shown in Fig.~\ref{fig:generic_flight_east}. 
-In particular:
+In particular: % maybe: An example flight is shown in Fig. 1, which follows the following summary of rules used for flight planning: (?)
 \begin{itemize}
 \item flights were scheduled on days when flight operations could be conducted in a region and manner that would allow for an EarthCARE overpass,
-\item flights took place during daytime, because several of the passive remote sensing instruments require sunlight; nighttime overpasses of EarthCARE were therefore not targeted,
+\item flights took place during daytime to accomodate passive remote sensing instruments requiring sunlight; nighttime overpasses of EarthCARE were therefore not targeted,
 \item HALO took the most direct route to the EarthCARE ground track after takeoff and often remained on it for the majority of the flight, with a planned minimum of ten minutes on the track before and after the satellite overpass,
 \item when the dominant CWV gradient was oriented north--south: dropsonde circles with a radius of about 130\,\unit{km} were placed at the southern and northern edges and in the centre of the ITCZ,
 \item when the dominant CWV gradient was oriented east--west (occasionally in the western basin): dropsonde circles of the same size were arranged along this gradient,
 \item the order in which the circles were flown was not fixed but depended on the timing of the EarthCARE underpass and the length of the flight,
 \item whenever possible, HALO operated at the highest feasible altitude, ideally above the tropical high-cloud layer,
-\item coordinated observations with other platforms were conducted whenever possible, including overpasses of and circles around RV METEOR and the SAFIRE ATR-42, the latter with a smaller radius (about 70\,\unit{km}) to optimise the comparison between the circle-averaged quantities and the ATR in situ measurements along its roughly 200\,\unit{km} long legs, as well as overpasses of the Cape Verde Atmospheric Observatory (CVAO) and the Barbados Cloud Observatory (BCO).
+\item coordinated observations with other platforms were conducted whenever possible, including overpasses of and circles around RV METEOR, the INCAS King Air and the SAFIRE ATR-42, the latter two with a smaller radius (about 70\,\unit{km}) to optimise the comparison between the circle-averaged quantities and the ATR and King Air in situ measurements along its roughly 200\,\unit{km} long legs, as well as overpasses of the Cape Verde Atmospheric Observatory (CVAO) and the Barbados Cloud Observatory (BCO).
 \end{itemize}
 
 %While deviations from the generic flight strategy are discussed in detail in Section~\ref{sec:implementation}, one systematic modification to the flight plan occurred in the western basin, where the strongest gradients in column water vapour were, at times, oriented primarily in the east-west direction. In these cases, the dropsonde circles were aligned east-west to sample along the strongest column water vapour gradients but without crossing the ITCZ.
@@ -255,16 +256,18 @@ More generally, defining the ITCZ in terms of CWV provides a natural connection 
 HALO operated in an updated version of the “flying cloud observatory” configuration described by \cite{stevensHighAltitudeLongRangeAircraft2019}. This configuration combines active and passive remote-sensing instruments with in situ measurements from dropsondes, providing a comprehensive view of the atmospheric state, including its thermodynamic and dynamical structure as well as the microphysical properties of aerosol particles, clouds, and precipitation. The complete configuration used during PERCUSION is shown in Fig.~\ref{fig:instrumentation}.
 A key component of the remote-sensing suite is the HALO Microwave Package (HAMP), which combines a suite of passive microwave radiometers with a cloud radar \citep{mechHAMPMicrowavePackage2014, ewaldCalibration35GHz2019}. The passive radiometers consist of three downward-looking modules with 26 frequencies in different bands between 22.24 and 183.31\,\unit{GHz} $\pm$ 12.5\,\unit{GHz} that sample water vapour and oxygen absorption bands, as well as window channels. These measurements provide information on the different thermodynamic phases of water and their vertically integrated amounts, such as column water vapour, liquid water path and ice water path. The nadir-pointing microwave cloud and precipitation radar operates at 35.5\,\unit{GHz} (Ka band) and is suitable for penetrating columns with heavy precipitation. It measures radar reflectivity, reflectivity-weighted Doppler velocity, and the linear-depolarisation ratio to determine target shape.
 
-The lidar system WALES (WAter vapour Lidar Experiment in Space) was developed as an airborne demonstrator for a mission proposal within the European Space Agency's (ESA) Earth Explorer programme. WALES operates at four wavelengths near 935\,\unit{nm} to deliver profiles of the water vapour mixing ratio below the aircraft using the DIfferential Absorption Lidar (DIAL) technique \citep{wirthAirborneMultiwavelengthWater2009}. 
+The lidar system WALES (WAter vapour Lidar Experiment in Space) was developed as an airborne demonstrator for a mission proposal within the European Space Agency's (ESA) Earth Explorer programme. The nadir-viewing WALES operates at four wavelengths near 935\,\unit{nm} to deliver profiles of the water vapour mixing ratio below the aircraft using the DIfferential Absorption Lidar (DIAL) technique \citep{wirthAirborneMultiwavelengthWater2009}. 
 Additionally, it has backscatter lidar channels at 532\,\unit{nm} and 1064\,\unit{nm}; at 532\,\unit{nm}, aerosol depolarisation and extinction can be retrieved using the High Spectral Resolution Lidar (HSRL) method. At 1064\,\unit{nm}, only attenuated backscatter measurements are possible. 
-At typical flight speeds, the water vapour profiles have a vertical resolution of 200\,\unit{m} and a horizontal resolution of 6\,\unit{km}, whereas the HSRL aerosol extinction measurements are resolved at 15\,\unit{m} in the vertical and 200\,\unit{m} in the horizontal \citep{stevensHighAltitudeLongRangeAircraft2019}.
+At typical flight speeds, the water vapour profiles have a vertical resolution of 200\,\unit{m} and a horizontal resolution of 6\,\unit{km}, whereas the HSRL aerosol extinction measurements are resolved at 15\,\unit{m} in the vertical and 200\,\unit{m} in the horizontal \citep{stevensHighAltitudeLongRangeAircraft2019}. % is the horizontal resolution of the WALES water vapor really 6 km? The data I know have a temporal resolution of about 12 s which would correspond to about 2.4 km at 200 m/s flight speed?
 
-Radiance and irradiance measurements are obtained using the Spectral Modular Airborne Radiation Measurement System (SMART), a suite of passive spectrometers measuring spectral irradiances and radiances within the visible and near-infrared wavelength ranges (0.3--2.2\,\unit{\mu m}) \citep{wendischAirborneSpectralAlbedometer2001, wendischACRIDICONCHUVACampaign2016}. The irradiance measurements allow the determination of the spectral cloud top albedo, while the spectral radiance observations are used for cloud flagging and to derive microphysical properties, including cloud optical depth and effective droplet radius.
-The spectrometer of the Munich Aerosol Cloud Scanner (specMACS) complements these measurements by providing hyperspectral imaging in a wavelength range similar to that of SMART (0.4--2.5\,\unit{\mu m}; \citealp{ewaldDesignCharacterizationSpecMACS2016}), combined with measurements of four two-dimensional polarisation-resolving RGB cameras \citep{weberPolarizationUpgradeSpecMACS2024}, two downward-looking and two newly installed sideward-facing, such that an overall across-track field of view of 220$^{\circ}$ is covered.
+Solar radiance and irradiance measurements are obtained using the Spectral Modular Airborne Radiation Measurement System (SMART), a suite of passive spectrometers measuring spectral irradiances and radiances within the visible and near-infrared wavelength ranges (0.3--2.2\,\unit{\mu m}) \citep{wendischAirborneSpectralAlbedometer2001, wendischACRIDICONCHUVACampaign2016}. The irradiance measurements allow the for determination of the spectral cloud top albedo, while the spectral radiance observations are used for cloud flagging and to derive microphysical properties, including cloud optical depth and effective droplet radius.
+The spectrometer of the Munich Aerosol Cloud Scanner (specMACS) complements these measurements by providing hyperspectral imaging in a wavelength range similar to that of SMART (0.4--2.5\,\unit{\mu m}; \citealp{ewaldDesignCharacterizationSpecMACS2016}).
+Additionally, measurements of four two-dimensional polarisation-resolving RGB cameras \citep{weberPolarizationUpgradeSpecMACS2024}, two downward-looking and two newly installed sideward-facing, provide an overall across-track field of view of 220$^{\circ}$.
 The specMACS measurements allow the characterisation of clouds with respect to their macroscopic geometry and their microphysical structure in terms of the cloud droplet size distribution, cloud optical depth and thermodynamic phase.
 
-This imaging capability is extended into the thermal infrared by the Video airbornE Longwave Observations within siX channels (VELOX) instrument, which captures high-resolution two-dimensional fields of upward terrestrial radiance across six spectral bands between 7.7 and 12.0\,\unit{\mu m}, providing information on cloud top brightness temperature, cloud mask/fraction, and cloud top altitude \citep{schaferVELOXNewThermal2022}.
-To quantify the cloud radiative effect and the energy budget, HALO utilises the Broadband AirCrAft RaDiometer Instrumentation (BACARDI), which consists of two sets of pyranometers and pyrgeometers mounted on the upper and lower fuselage to measure upward and downward solar (0.3--3\,\unit{\mu m}) and thermal-infrared (3--100\,\unit{\mu m}) irradiances, respectively \citep{ehrlichNewAirborneBroadband2023}.
+This imaging capability is extended into the thermal infrared (TIR) by the Video airbornE Longwave Observations within siX channels (VELOX) instrument, which captures high-resolution two-dimensional fields of upward TIR radiance across six spectral bands between 7.7 and 12.0\,\unit{\mu m}, providing information on cloud top brightness temperature, cloud mask/fraction, and cloud top altitude \citep{schaferVELOXNewThermal2022}.
+
+To quantify the radiative energy budget and cloud radiative effects, HALO utilises the Broadband AirCrAft RaDiometer Instrumentation (BACARDI), which consists of two sets of pyranometers and pyrgeometers mounted on the upper and lower fuselage to measure upward and downward solar (0.3--3\,\unit{\mu m}) and TIR (3--100\,\unit{\mu m}) irradiances, respectively \citep{ehrlichNewAirborneBroadband2023}.
 
 In situ observations are primarily obtained using dropsondes deployed with the Airborne Vertical Atmospheric Profiling System (AVAPS). Vaisala RD-41 dropsondes provide measurements of temperature, humidity, pressure, and GPS-derived horizontal winds throughout the atmospheric column. Additionally, for each circle, area-averaged estimates of large-scale divergence, vorticity and vertical velocity within the sampled air masses are calculated from horizontal winds \citep{bonyMeasuringAreaAveragedVertical2019}.
 A detailed description of the PERCUSION dropsonde dataset, including data processing, quality control, and the derivation of circle-averaged quantities, is provided by \cite{gloecknerBEACHBarbadosEastern2026}.
@@ -309,15 +312,16 @@ To further enhance scholarly traceability, DOIs with embedded CIDs can be provid
     \label{fig:flight_overview}
 \end{figure}
 
-A total of 23 HALO flights were carried out as part of the ORCESTRA campaign, focusing on the deep tropics of the Atlantic. These flights are shown in Fig.~\ref{fig:flight_overview} and summarised in Table~\ref{tab:flights}. The median flight duration was 8 hours and 45 minutes. 
-Eleven of these flights took place in the eastern basin near Sal and eleven in the western basin near Barbados, with an additional transfer flight between the two locations. 
+A total of 23 HALO flights were carried out as part of the ORCESTRA campaign, focusing on the deep tropics of the Atlantic. The flight tracks are shown in Fig.~\ref{fig:flight_overview} and summarised in Table~\ref{tab:flights}. The median flight duration was 8 hours and 45 minutes. 
+Eleven of these flights took place in the eastern basin near Sal, Cape Verde and eleven in the western basin near Barbados, with an additional transfer flight between the two locations. 
 During the flights, HALO typically operated at altitudes between 10.5 and 14.0\,\unit{km}, climbing in steps as it burned fuel.
 According to the BAHAMAS measurements, about 23\,\unit{\%} of the time on station was spent near flight level (FL) 410 (mean altitude of about 12.5\,\unit{km}), 28\,\unit{\%} near FL\,430 (13.1\,\unit{km}) and 31\,\unit{\%} near FL\,450 (13.8\,\unit{km}).
-Coordination with the ATR took place at lower altitudes, near FL\,350 (10.7\,\unit{km}), which accounts for about 5\,\unit{\%} of the time.
+Coordination with the ATR and King Air took place at lower altitudes, near FL\,350 (10.7\,\unit{km}), which accounts for about 5\,\unit{\%} of the time.
 
-While a brief overview of these research flights is provided below, more detailed information on each flight can be found in the respective flight reports, which are available on the campaign website. These reports are also referenced in Table~\ref{tab:flights}. They provide information on each flight, including the flight plan, videos of the actual flight route superimposed on satellite imagery, descriptions of the general weather conditions, impressions during the flight, status reports on the instruments and quicklooks. The website was actively developed throughout the campaign. 
+While a brief overview of these research flights is provided below, more detailed information on each flight can be found in the respective flight reports, which are available on the campaign website. % link website?
+These reports are also referenced in Table~\ref{tab:flights}. They provide information on each flight, including the flight plan, videos of the actual flight route superimposed on satellite imagery, descriptions of the general weather conditions, impressions during the flight, status reports on the instruments and quicklooks. The website was actively developed throughout the campaign. 
 
-\input{tables/flight_overview_table.tex}
+\input{tables/flight_overview_table.tex} %maybe it would be also nice to include the total number of successfull sondes released during each mission ?
 
 Of the 23 research flights, 21 included an EarthCARE underpass. The two exceptions were the flights on 21 August 2024 (\href{https://orcestra-campaign.org/reports/HALO-20240821a.html}{HALO-20240821a}) and 6 September 2024 (\href{https://orcestra-campaign.org/reports/HALO-20240906a.html}{HALO-20240906a}).
 On 21 August 2024, repairs delayed take-off, which made the planned coordination with EarthCARE impossible.
@@ -325,15 +329,15 @@ The flight on 6 September 2024 was originally planned for 5 September but had to
 Based on the flight segmentation, HALO flew along the EarthCARE ground track for at least 10\,min both before and after the overpass for 13 of the 21 overpasses, and for at least 10\,min on at least one side of the overpass for 20 of them.
 Shorter times on the track were caused, for example, by airspace restrictions, small shifts in the timing of the flight relative to the overpass, and weather conditions.
 % TODO: at the moment calculated from the flight segmentations and the results are not completely consistent with table 5 in grossPersistentEarthCAREUnderflight2026. Need to check and update.
-More details on the coordination with EarthCARE and the results of the calibration and validation can be found in \citet{grossPersistentEarthCAREUnderflight2026}.
+More details on the coordination with EarthCARE and the results of the calibration and validation can be found in \citet{grossPersistentEarthCAREUnderflight2026} and \citet{kruegerValidationCloudMacrophysical2026}.
 
-In addition to coordination with EarthCARE, a defining feature of the HALO operations was the extensive coordination with other platforms. These included 16 overpasses of RV METEOR, 14 coordinated measurement events with the SAFIRE ATR-42, four overpasses of the Cape Verde Atmospheric Observatory (CVAO), two overpasses of the Barbados Cloud Observatory (BCO), and two underpasses of the PACE satellite.
+In addition to coordination with EarthCARE, a defining feature of the HALO operations was the extensive coordination with other platforms. These included 16 overpasses of RV METEOR, 14 coordinated measurement events with the SAFIRE ATR-42, four overpasses of the Cape Verde Atmospheric Observatory (CVAO), two overpasses of the Barbados Cloud Observatory (BCO), and two underpasses of the PACE satellite. % what about CELLO?
 
 Across all flights, 93 circles were flown, including 10 coordinated with the SAFIRE ATR-42 and 10 with the RV METEOR. Of these, 90 were targeted dropsonde circles designed to calculate area-averaged properties of the three-dimensional wind field.
 The remaining three circles served other purposes. Two circles during flight
-(\href{https://orcestra-campaign.org/reports/HALO-20240818a.html}{HALO-20240818a}) encircled an individual convective system identified during the flight. This deviation from the standard flight pattern was motivated by the testing and development of new specMACS retrievals. 
+\href{https://orcestra-campaign.org/reports/HALO-20240818a.html}{HALO-20240818a} encircled an individual convective system identified during the flight in order to study the system in more detail, in particular with the imaging capabilities of specMACS.
 % TODO: explain what the circles were for
-The third circle was flown to gain altitude during flight (\href{https://orcestra-campaign.org/reports/HALO-20240923a.html}{HALO-20240923a}).
+The third circle was flown to gain altitude during flight \href{https://orcestra-campaign.org/reports/HALO-20240923a.html}{HALO-20240923a}.
 
 Of the 90 dropsonde circles, 87 contained sufficient dropsonde measurements to infer circle products, including vertical velocity profiles \citep{gloecknerBEACHBarbadosEastern2026}.
 Vertical velocity is calculated at each altitude where at least six dropsondes provide data, after vertical gaps of up to 1500\,\unit{m} in individual profiles have been interpolated.
@@ -341,7 +345,7 @@ Three circles had fewer than six dropsondes in total.
 For one circle, during flight \href{https://orcestra-campaign.org/reports/HALO-20240821a.html}{HALO-20240821a}, air traffic control did not permit dropsonde releases because of too much air traffic.
 For the other two circles (the circle coordinated with the ATR during flight \href{https://orcestra-campaign.org/reports/HALO-20240827a.html}{HALO-20240827a} and the first circle of flight \href{https://orcestra-campaign.org/reports/HALO-20240914a.html}{HALO-20240914a}), a failure of the dropsonde system left data from only four and three sondes, respectively.
 
-To enable an easy and reproducible analysis of the key elements of the flights, a flight segmentation system was developed. Based on that system, the individual flights were categorised manually. The system distinguishes between segments and events. Segments are defined by start and end timestamps (e.g. the flight along the EarthCARE ground track), while events are defined as specific occurrences during a flight (e.g. the time of the EarthCARE underpass) and marked by a single timestamp. Both segments and events are categorised according to their 'kind'. They are organised hierarchically and are not mutually exclusive. The results of the flight segmentation are provided in YAML format, which is both human- and machine-readable, can be read with standard tools in most programming languages, and can be easily accessed in Python via the \textit{pyorcestra} package.
+To enable an easy and reproducible analysis of the key elements of the flights, the flight segmentation system developed for the EUREC4A campaign \citep{konowEUREC4AsHALO2021} was refined. Based on that system, the individual flights were categorised manually. The system distinguishes between segments and events. Segments are defined by start and end timestamps (e.g. the flight along the EarthCARE ground track), while events are defined as specific occurrences during a flight (e.g. the time of the EarthCARE underpass) and marked by a single timestamp. Both segments and events are categorised according to their 'kind'. They are organised hierarchically and are not mutually exclusive. The results of the flight segmentation are provided in YAML format, which is both human- and machine-readable, can be read with standard tools in most programming languages, and can be easily accessed in Python via the \textit{pyorcestra} package.
 
 Throughout the campaign, systematic adaptations to the generic flight strategy were necessary. These included adjustments to enable coordinated measurements with other platforms, responses to weather conditions (e.g.~avoiding severe thunderstorms), airspace restrictions, technical issues, on-board instrument calibration and validation, and targeted manoeuvres to test new retrieval techniques. While these factors led primarily to minor adjustments in the eastern basin, more substantial modifications were required in the western Atlantic. In particular, the combination of stricter airspace restrictions and a more variable CWV field necessitated changes to the sampling strategy. In this region, the strongest CWV gradients were frequently oriented in an east--west direction. In some cases, these gradients were either not clearly identifiable or located too far east to be reachable within the available flight time. Consequently, dropsonde circles in the western Atlantic were often aligned either east--west or in mixed east--west and north--south configurations. Nevertheless, even in cases with predominantly east--west sampling, parts of the flight track remained aligned in the north--south direction in order to maintain sufficient overlap with the EarthCARE ground track for calibration and validation purposes.
 
@@ -366,7 +370,7 @@ We start by showing that the research flights sampled the Atlantic ITCZ, includi
 
 As described in Sect.~\ref{sec:campaign_design}, the 48\,\unit{mm} CWV contour was used to guide the placement of dropsonde circles both at the edges of the ITCZ and in its centre.
 Figure~\ref{fig:transition}a shows CWV calculated from the dropsondes released in these circles.
-Of the 87 dropsonde circles with sufficient data to calculate circle mean values, 51 contain dropsondes with CWV both below and above 48\,\unit{mm} and thus straddle the contour (edge circles), 35 contain only dropsondes with CWV above 48\,\unit{mm} (centre circles), and only one contains only dropsondes with CWV below 48\,\unit{mm}.
+Of the 87 dropsonde circles with sufficient data to calculate circle mean values, 51 contain dropsondes with CWV both below and above 48\,\unit{mm} and thus straddle the contour (edge circles), 35 contain only dropsondes with CWV above 48\,\unit{mm} (centre circles), and a single one contains only dropsondes with CWV below 48\,\unit{mm}.
 Flights from Sal (all flights before 6 September 2024) typically included two circles at the ITCZ edges, one in the ITCZ centre, and one coordinated with the ATR. As shown in Fig.~\ref{fig:transition}a, eight of the eleven flights in the eastern tropical Atlantic sampled both ITCZ edges and the ITCZ centre.
 This pattern changed in the western basin (from 7 September 2024 onwards), where the flights differed substantially (see Sect.~\ref{sec:implementation}). 
 None of the flights in the western basin sampled both ITCZ edges and the centre. Nevertheless, seven of the eleven flights included at least one circle at an ITCZ edge and one in the centre.
@@ -382,9 +386,9 @@ The mean cross-section for all flights in the eastern domain shows a CWV plateau
 
 In the west (Fig.~\ref{fig:transition}d), most flights also show a CWV plateau, but its value varies between flights, from values similar to those in the east down to about 48\,\unit{mm}.
 As a result, the mean CWV peaks at only about 55\,\unit{mm}, compared with about 60\,\unit{mm} in the east.
-The plateau edges are also less clear as only one flight shows a sharp drop at the southern edge and only one other at the northern edge.
+The plateau edges are also less clear as only one flight shows a sharp drop at the southern edge and only one other at the northern edge. % but only one flight went so far south? The other seem to stop before the drop in CWV?
 There are two reasons for this.
-First, airspace restrictions often confined the western flights to a narrower latitude band, so that the edges may lie outside the sampled range.
+First, airspace restrictions often confined the western flights to a narrower latitude band, so that the edges may have been outside the sampled range.
 Second, when the plateau value was close to the 48\,\unit{mm} threshold used to define the ITCZ edges, the edges were difficult to identify and therefore to sample.
 
 Finally, Fig.~\ref{fig:transition}b shows the full distribution of CWV values measured by the dropsondes and by HAMP. It highlights that the observations were concentrated near the ITCZ edge and within the moist ITCZ. In particular, the distribution exhibits a pronounced peak near 57\,\unit{mm}, close to the peak at 55\,\unit{mm} reported by \cite{Mapes2018}. 
@@ -405,15 +409,16 @@ Finally, the close agreement between the CWV distributions derived from dropsond
 
 The previous section showed that our measurements span a broad range of CWV, from the dry regions adjacent to the ITCZ, across its moist margins, into its moist interior. We now ask whether this sampling also captures the transition from the dry, subsiding environment to the moist, ascending ITCZ. To this end, we examine the measurements in moisture space rather than averaging them by latitude: because CWV provides a dynamical definition of the moist tropics, deep convection is expected to be confined to high CWV even when the ITCZ widens, shifts meridionally or breaks up into more complex structures.
 
-Figure~\ref{fig:itcz_cwv} shows how cloudiness, humidity, radiation, and the large-scale circulation change across this transition. Cloud occurrence frequency (Fig.~\ref{fig:itcz_cwv}a) is estimated as the fraction of HAMP radar observations with an equivalent radar reflectivity factor exceeding $10^{-5}$\,\unit{mm^{6}\,m^{-3}}. Relative humidity outside clouds is calculated from the water vapour number density measured by WALES, the temperature from the meteorological analysis included in the WALES product, and the Bolton formulation of the saturation vapour pressure over liquid water. 
+Figure~\ref{fig:itcz_cwv} shows how cloudiness, humidity, radiation, and the large-scale circulation change across this transition. Cloud occurrence frequency (Fig.~\ref{fig:itcz_cwv}a) is estimated as the fraction of HAMP radar observations with an equivalent radar reflectivity factor exceeding $10^{-5}$\,\unit{mm^{6}\,m^{-3}}. Relative humidity outside clouds is calculated from the water vapour number density measured by WALES, the temperature from the meteorological analysis included in the WALES product, and the Bolton formulation of the saturation vapour pressure over liquid water. % if you want to specify, its the temperature from the ECMWF IFS obtained from analysis and short-range forecasts interpolated on the flight track in space and time. 
 \textbf{To do: check specMACS description.}
-In addition, Fig.~\ref{fig:itcz_cwv}a shows the frequency of stereoscopically derived cloud-top heights from specMACS measurements using a stereographic approach \citep{kollingAircraftbasedStereographicReconstruction2019,volkmerConsiderationCloudMotion2024}.
+In addition, the contour lines in Fig.~\ref{fig:itcz_cwv}a show the frequency of cloud-top heights from specMACS measurements using a stereographic approach \citep{kollingAircraftbasedStereographicReconstruction2019,volkmerConsiderationCloudMotion2024}.
+Since the stereographic retrieval uses a feature matching approach based on contrast gradients, the method is mainly sensitive to clouds that show some structure and hence, detects e.g. cumulus clouds better than cirrus.
 Figure~\ref{fig:itcz_cwv}b shows upwelling longwave radiation flux (ULRF) from BACARDI and ice water path (IWP) from the HAMP passive radiometers. 
 All quantities in Fig.~\ref{fig:itcz_cwv}a and b are averaged in 1\,\unit{mm} CWV bins, using the CWV measured by HAMP, between 44 and 62\,\unit{mm}, the 10th and 90th percentiles of the observed CWV distribution.
 
 
 As expected, clouds become deeper and more frequent with increasing CWV. Shallow trade-wind clouds first become detectable by the radar at around 50\,\unit{mm}, although their low occurrence frequency at lower CWV reflects the limited sensitivity of the radar to non-precipitating low clouds far from the radar (about $-30$\,\unit{dBZ} at a range of 13\,\unit{km} \citealp{mechHAMPMicrowavePackage2014a}). 
-Indeed, stereoscopic cloud-top heights from specMACS reveal shallow clouds down to the lowest CWV values shown.
+Indeed, stereographic cloud-top heights from specMACS reveal shallow clouds down to the lowest CWV values shown.
 The WALES lidar, which is much more sensitive to thin, low clouds than the radar, could also be used to analyse the presence of these clouds.
 Above a CWV of about 55\,\unit{mm}, there is a rapid increase in deep convection. This is apparent in a decrease in the upwelling longwave radiation flux and increases in ice water path and cloud occurrence frequency.
 Although cloud occurrence increases throughout the column, a local maximum persists near 5.5\,\unit{km}. Together with the maxima associated with trade-wind clouds and deep convection, it is reminiscent of the trimodal structure of tropical convection \citep{johnsonTrimodalCharacteristicsTropical1999}.
@@ -422,7 +427,7 @@ The observed sharp increase of deep convection with CWV is consistent with the w
 Figure~\ref{fig:itcz_cwv}c shows the overturning circulation in moisture space together with the moist static energy profiles.
 The moisture-space streamfunction $\Psi$ was introduced by \citet{Bretherton2005} for a closed domain and first applied to observations by \citet{schulzObservingTropicalAtmosphere2018}, who combined observed CWV with vertical motion from reanalyses.
 Here, $\Psi$ is calculated from observed CWV and observed vertical motion, to our knowledge for the first time.
-This is the first time that $\Psi$ is calculated using observations of vertical motion (rather than reanalysis data).
+%This is the first time that $\Psi$ is calculated using observations of vertical motion (rather than reanalysis data). (SENTENCE SAYS EXACTLY THE SAME AS THE ONE BEFORE?!)
 To this end, all circles with vertical velocity profiles ($N = 87$) are sorted from highest to lowest CWV, and $\Psi$ is calculated as $\Psi_i(z) = \Psi_{i-1}(z) + \overline{\rho}(z)\,w_i(z)/N$, with $\Psi_0 = 0$, where $w_i$ is the circle-mean vertical velocity of the $i$th circle and $\overline{\rho}$ is the mean density profile of all circles.
 Unlike \citet{schulzObservingTropicalAtmosphere2018}, who start the integration at the dry end, we start at the moist end because the circles mainly sample the moistest rather than the driest region of the overturning circulation. The value of $\Psi$ at the dry end then corresponds to the mass flux that descends in the unsampled dry regions.
 Each circle receives equal weight, which assumes that the circles approximately sample the CWV distribution of the region, although the ITCZ edges are somewhat over-represented (Fig.~\ref{fig:transition}b).
@@ -460,12 +465,16 @@ Each snapshot is accompanied by output from 1.25\,km ICON limited-area model (LA
 
 \subsubsection{At the edge of the ITCZ}
 
+% from here on, the flight IDs are written in italic fontstyle. This should probably be consistent troughout the manuscript ?!
+
 \begin{figure}
 \centering
 \sbox{\itczedgebox}{\includegraphics[width=0.8\linewidth]{figures/figures_itcz_outside.png}}
 \usebox{\itczedgebox}\\[4pt]
 \includegraphics[width=0.8\linewidth]{figures/PERCUSION_20240822_VELOX_Pushbroom_F1_cut.png}
 \caption{\textbf{Please note: this figure is still work in progress!} HALO flight \textit{HALO-20240822a} on the 22nd of August 2024 based in Sal (Cabo Verde) with five dropsonde circles. (a) Along flight track measurements of CWV from HAMP are shown in colours (bounded by a black contour). Background colours show the LAM simulated CWV distribution at 16:00 UTC with the 48\,\unit{mm} CWV isoline highlighted in black. The orange line shows the flight track during a dropsonde circle at the edge of the ITCZ and shown in more detail in (b), which shows the circle mean vertical velocity calculated from the dropsondes, (c) which shows the equivalent radar reflectivity factor ($Z_e$) measured by HAMP and the total backscatter ratio measured by WALES, and (d) which shows two-dimensional brightness temperature in the 7.7 to 12.0\,\unit{\mu m} channel measured by VELOX. Vertical black lines in (c) and (d) mark the first (solid) and last (dashed) times at which HAMP measured CWV below 48\,\unit{mm}.}
+% would it be possible to align the time axes of HAMP and VELOX?
+% panel d is missing its annotation and why is the flight track in panel a so thick?
 \label{fig:at_edge_of_itcz}
 \end{figure}
 
@@ -473,8 +482,8 @@ Each snapshot is accompanied by output from 1.25\,km ICON limited-area model (LA
 Figure~\ref{fig:at_edge_of_itcz}a shows flight \textit{HALO-20240822a}, whose track largely follows the generic strategy outlined in Sect.~\ref{sec:campaign_design}: three large dropsonde circles placed at or near the edges of the high-CWV region, and two (rather than one) smaller circles flown in coordination with the ATR. The overall CWV field during that day was more complex than a single band of high CWV. In the west, the LAM simulations suggest a narrow region of low CWV embedded within an otherwise well-defined band of high CWV (also supported by satellite imagery, not shown), while in the east -- where the flight took place -- both HAMP and the LAM simulations show two distinct regions of high CWV: one associated with the ITCZ, and one further north. 
 As noted in Sect.~\ref{subsec:cwv_space}, an additional region of high CWV north of the ITCZ was a common occurrence during the campaign. 
 
-Figures~\ref{fig:at_edge_of_itcz}b, c, and d focus on the dropsonde circle flown at the ITCZ edge in coordination with the ATR. Despite its smaller radius (70\,\unit{km} rather than the standard 130\,\unit{km}), CWV within the circle varied from 46.9\,\unit{mm} in the north to 58.6\,\unit{mm} in the south. Such sharp CWV gradients are often associated with deep convection; here, however, vertical motion was weak throughout the circle (Fig.~\ref{fig:at_edge_of_itcz}b), and the little convective activity present was confined to below about 2\,\unit{km} (Fig.~\ref{fig:at_edge_of_itcz}c). CWV remained above the 48\,\unit{mm} threshold for most of the circle, except for a period of about five minutes during which it repeatedly fluctuated around it (between the vertical lines in Fig.~\ref{fig:at_edge_of_itcz}c and d).
-\textbf{Add a sentence or two on the aerosol and brightness temperature measurements here?}
+Figures~\ref{fig:at_edge_of_itcz}b, c, and d focus on the dropsonde circle flown at the ITCZ edge in coordination with the ATR. Despite its smaller radius (70\,\unit{km} rather than the standard 130\,\unit{km}), CWV within the circle varied from 46.9\,\unit{mm} in the north to 58.6\,\unit{mm} in the south. Such sharp CWV gradients are often associated with deep convection; here, however, vertical motion was weak throughout the circle (Fig.~\ref{fig:at_edge_of_itcz}b), and the little convective activity present was confined to below about 2\,\unit{km} (Fig.~\ref{fig:at_edge_of_itcz}c). CWV remained above the 48\,\unit{mm} threshold for most of the circle, except for a period of about five minutes during which it repeatedly fluctuated around it (between the vertical lines in Fig.~\ref{fig:at_edge_of_itcz}c and d). However, the variability in the brightness temperature field measured by VELOX is dominated by the presence of clouds. Changes of the emission by increased CWV are minor and can be analysed only when extracting the emission by clouds. The cloud fraction for this scene is below 50\,\% with a significant amount of thin semi-transparent scattered clouds that are highly susceptible to changes in aerosol concentrations and may influence the water vapour profiles by detrainment processes.   
+\textbf{Add a sentence or two on the aerosol and brightness temperature measurements here?} % if you want to add aerosol information here is some context: very high BSR (saturation) corresponds to shallow clouds; elevated BSR <10 in lowermost 2 km shows presence of sea salt aerosol, and the BSR >2 and < 10 etween 2-5 km shows an elevated aerosol layer associated with Saharan dust. If you want I (konstantin) can provide a panel showing the aerosol typing - if needed.
 
 Together, the vertical velocity, cloud, and aerosol distributions point to an intriguing three-layer structure of the atmosphere: a roughly 2\,\unit{km} deep layer of near-zero vertical motion, topped by a layer of ascent extending to about 4\,\unit{km}, and above that a layer of descent up to about 7\,\unit{km}. The aerosol distribution appears to track this structure closely, itself organised into two layers: a lower layer extending to about 2\,\unit{km} -- the height of weak vertical motion, and in some places capped by a thin layer of cloud -- and a second aerosol layer extending to about 4\,\unit{km}, coinciding with the height at which vertical motion changes sign, above which the air is clear. We do not attempt to establish causality here, but this case illustrates the kind of data PERCUSION collected to study the interaction between vertical motion, clouds, and aerosols in the ITCZ. It also shows that, while sometimes associated with deep convection, the ITCZ edge can equally be marked by weak vertical motion and limited convective activity.
 
@@ -487,13 +496,13 @@ Together, the vertical velocity, cloud, and aerosol distributions point to an in
 \sbox{\itczedgebox}{\includegraphics[width=0.8\linewidth]{figures/figures_itcz_deep_convection.png}}
 \usebox{\itczedgebox}\\[4pt]
 \includegraphics[width=0.8\linewidth]{figures/PERCUSION_20240903_VELOX_Pushbroom_F1_1510_1520_cut.png}
-\caption{\textbf{Please note: this figure is still work in progress!} Example of a flight with deep convection in the centre of the ITCZ (flight ID HALO-20240903a). (a) Outgoing shortwave radiation from LAM simulations, with flight-segmentation elements shown in different colours (see legend). For the central ITCZ circle (solid line): (b) vertical velocity profile; (c) radar reflectivity from HAMP and relative humidity profiles from WALES.
+\caption{\textbf{Please note: this figure is still work in progress!} \textcolor{red}{AE: suggest to exchange VELOX image by BACARDI data. would be easier to discuss and interpret.} Example of a flight with high convective activity in the centre of the ITCZ (flight ID HALO-20240903a). (a) Outgoing shortwave radiation from LAM simulations, with flight-segmentation elements shown in different colours (see legend). For the central ITCZ circle (solid line): (b) vertical velocity profile; (c) radar reflectivity from HAMP and relative humidity profiles from WALES.
 Light grey line indicates the time period showing VELOX measurements in (d). (d) Ten-minute inset of two-dimensional brightness temperature measured by VELOX in the 7.7--12.0\,\unit{\mu m} channel.}
 \label{fig:deep_conv_itcz}
 \end{figure}
 
 
-Focusing on the centre rather than the edge of the ITCZ, Fig.~\ref{fig:deep_conv_itcz} shows some of the measurements collected during flight \textit{HALO-20240903a}, based in Sal, on 3 September 2024. Here, we focus in particular on the dropsonde circle flown in the centre of the region of high column water vapour (solid turquoise line in Fig.~\ref{fig:deep_conv_itcz}a). The mean CWV for this circle is high, at 59.6\,\unit{mm}. The flight track in Fig.~\ref{fig:deep_conv_itcz}a is coloured by flight segment (straight legs, circles, and the EarthCARE ground track, which are not mutually exclusive -- see Sect.~\ref{sec:implementation}). It consisted of a mostly straight connection (straight\_leg) between Sal and the EarthCARE ground track (ec\_track), three circles (circles) placed at the margins and centre of the ITCZ, and a coordination circle with the ATR (atr\_coordination).
+Focusing on the centre rather than the edge of the ITCZ, Fig.~\ref{fig:deep_conv_itcz} shows some of the measurements collected during flight \textit{HALO-20240903a}, based in Sal, on 3 September 2024. Here, we focus in particular on the dropsonde circle flown in the centre of the region of high column water vapour (solid turquoise line in Fig.~\ref{fig:deep_conv_itcz}a). The mean CWV for this circle is high, at 59.6\,\unit{mm}. The flight track in Fig.~\ref{fig:deep_conv_itcz}a is coloured by flight segment (straight legs, circles, and the EarthCARE ground track, which are not mutually exclusive -- see Sect.~\ref{sec:implementation}). It consisted of a mostly straight connection (straight\_leg) between Sal and the EarthCARE ground track (ec\_track), three circles (circle) placed at the margins and centre of the ITCZ, and a coordination circle with the ATR (atr\_coordination).
 
 Flight \textit{HALO-20240903a} is the flight shown in Fig.~\ref{fig:generic_flight_east}, where the satellite image already shows convection near the centre of the ITCZ. The LAM simulation captures this as a region of high outgoing shortwave radiation, indicating the presence of convective clouds (Fig.~\ref{fig:deep_conv_itcz}a). The radar measurements during the circle reveal convection of different types and life stages: congestus, local deep convection, and detached anvils (Fig.~\ref{fig:deep_conv_itcz}c). Although the frequent high clouds limited how much of the column WALES could observe, the measurements above cloud top show an imprint of the convection on the humidity field, for example the moist layer above the cloud at around 15:25\,UTC.
 
@@ -507,13 +516,13 @@ As in Section~\ref{sec:cloudy_itcz}, we here focus on the dropsonde circle flown
 
 Rather than deep convection, the centre of the ITCZ on this flight was characterised by an extended region of low surface winds, consistent with doldrums conditions. The dropsonde-derived mean wind speed in the lowest 100\,\unit{m} is 2.5\,\unit{m\,s^{-1}}, below the commonly used doldrums threshold of 3\,\unit{m\,s^{-1}}. Individually, five of the dropsondes released along the circular flight track (and three of the dropsondes released on the straight leg crossing the centre) measured near-surface wind speeds below this threshold. 
 
-Low surface wind speeds were also evident in the specMACS measurements. Using a newly developed retrieval, specMACS can, under suitable conditions, estimate surface wind speed from the specular reflection of sunlight on the ocean surface: lower wind speeds produce a smoother sea surface and thus a more pronounced specular reflection. This is illustrated by the two near-cloud-free specMACS images in Fig.~\ref{fig:weak_winds}d: the image taken at 16:06:29 UTC shows comparatively weak specular reflection, corresponding to a retrieved wind speed of 3.5\,\unit{m\,s^{-1}}, while the image at 16:56:29 UTC shows a far more pronounced reflection, corresponding to a retrieved wind speed below 1.0\,\unit{m\,s^{-1}}.
+Low surface wind speeds were also evident in the specMACS measurements. Using a newly developed retrieval, specMACS can estimate surface wind speed from the specular reflection of sunlight on the ocean surface. Lower wind speeds are associated with a smoother sea surface and thus a locally confined and intense specular reflection. This is illustrated by the two near-cloud-free specMACS images in Fig.~\ref{fig:weak_winds}d: the image taken at 16:06:29 UTC shows comparatively weak specular reflection, corresponding to a retrieved wind speed of 3.5\,\unit{m\,s^{-1}}, while the image at 16:56:29 UTC shows a far more pronounced reflection due to a retrieved wind speed below 1.0\,\unit{m\,s^{-1}}. The darker appearance of the ocean outside the sunglint area in the later image is an additional indicator for stronger specular reflection and thus lower wind speeds. Higher reflected radiances require shorter camera exposure times to prevent overexposure of the image, decreasing the received signal from the surrounding ocean. 
 
 Convective activity in the centre of the ITCZ was limited but not absent. A further specMACS RGB image, taken at 16:16:03 UTC, shows one of the convective clouds that reached up to about 7\,\unit{km} altitude; the accompanying specMACS retrievals in Fig.~\ref{fig:weak_winds}d illustrate its macro- and microphysical properties. 
-The cloud top heights are derived using a stereographic approach, see also Fig.~\ref{fig:itcz_cwv}.
-Liquid cloud properties in terms of the effective droplet size and width of the cloud droplet size distribution (in particular effective radius and effective variance) are derived from polarised measurements of the cloudbow \citep{portgeHighspatialresolutionRetrievalCloud2023}.
+The cloud top heights are derived using a stereographic approach (see also Fig.~\ref{fig:itcz_cwv}).
+Liquid cloud microphysical properties in terms of the effective droplet size and width of the cloud droplet size distribution, expressed as the effective radius and effective variance, are derived from polarised measurements of the cloudbow \citep{portgeHighspatialresolutionRetrievalCloud2023}.
 Since the microphysics retrieval requires the observation of cloud targets under scattering angles of $135 ^{\circ}$ to $165 ^{\circ}$, the effective radii and effective variances are derived only for parts of the image. 
-The large cloud-top effective radii (between about 15\,\unit{\mu m} and 30\,\unit{\mu m}) and broad droplet size distributions (large effective variance) hint at the presence of rain beneath, consistent with the radar measurements at the time the image was taken.
+The large cloud-top effective radii (between about 15\,\unit{\mu m} and 30\,\unit{\mu m}) and broad droplet size distributions (large effective variance) hint at the presence of rain within the cloud, consistent with the radar measurements at the time the image was taken.
 
 \begin{figure}
 \centering
@@ -522,13 +531,13 @@ The large cloud-top effective radii (between about 15\,\unit{\mu m} and 30\,\uni
 \includegraphics[width=0.7\linewidth]{figures/specMACS_20240907a.png}
 \caption{\textbf{Please note: this figure is still work in progress!} Example of a flight with wind-still conditions in the centre of the ITCZ (flight ID HALO-20240907a). 
 (a) HALO flight track (black line) and dropsonde locations (black circles) for the flight on 7 September 2024. 
-The background shows horizontal surface wind speed from the limited area model simulations at 16:00 UTC on the same day; 
+The background shows horizontal surface wind speed from the LAM simulations at 16:00 UTC on the same day; 
 dropsondes with near-surface wind speeds below 3\,\unit{m\,s^{-1}} are filled in black. 
 For the central ITCZ circle: (b) vertical velocity profile; (c) relative humidity from WALES and radar reflectivity from HAMP. 
 Black triangles mark the launch times of dropsondes released during the circle with $\overline{u}_{0\text{--}100\,\mathrm{m}} < 3$\,m\,s$^{-1}$.
 Three vertical lines mark the times of the three specMACS images shown in panel (d). 
 % TODO: properly include these snapshots
-(d) Three specMACS images from the central ITCZ circle: two under near-cloud-free conditions, illustrating differences in specular reflection with surface wind speed, and one under high cloud cover, showing retrievals of cloud top height, effective radius (reff) and effective variance (veff).}
+(d) Three specMACS images from the central ITCZ circle: two under near-cloud-free conditions, illustrating differences in specular reflection with surface wind speed, and one under high cloud cover, showing retrievals of cloud top height, effective radius (reff) and effective variance (veff).}%Maybe add an ellipse outlining the sunglint region and annotate the retrieved wind speed in the specMACS sunglint figures to highlight the spatial extent of the sunglint footprint. }
 \label{fig:weak_winds}
 \end{figure}
 
@@ -536,7 +545,7 @@ Three vertical lines mark the times of the three specMACS images shown in panel 
 \conclusions
 \label{sec:conclusion}
 
-Exactly fifty years after GATE, the largest atmospherfield campaign ever organised, ORCESTRA took place in the tropical Atlantic in August and September 2024. A key motivation was to revisit the impact and drivers of mesoscale structures in the deep tropics. This paper summarises the contribution of PERCUSION, the ORCESTRA sub-campaign utilising the German research aircraft HALO.
+Exactly fifty years after GATE, the largest atmospheric field campaign ever organised, ORCESTRA took place in the tropical Atlantic in August and September 2024. A key motivation was to revisit the impact and drivers of mesoscale structures in the deep tropics. This paper summarises the contribution of PERCUSION, the ORCESTRA sub-campaign utilising the German research aircraft HALO.
 
 PERCUSION was designed to collect vertically resolved snapshots of the mesoscale structure of the Atlantic ITCZ and its adjacent subsiding regions. Rather than targeting individual cloud systems, we followed a generic flight strategy, in which the ITCZ was identified dynamically as the region of high CWV. HALO crossed the ITCZ meridionally, flying back and forth along the EarthCARE ground track. Dropsonde circles were placed at both edges and in the centre of the ITCZ. Across the 23 research flights, eleven from Sal, eleven from Barbados and one transfer flight, the median flight duration was just under nine hours and the median flight altitude above 13 km. While the eastern flights largely followed this strategy, airspace restrictions and a less clearly defined ITCZ meant that flights in the western basin were often oriented zonally rather than meridionally. Whenever feasible, measurements were coordinated with other ORCESTRA platforms, including the SAFIRE ATR-42, RV METEOR, the Cape Verde Atmospheric Observatory and the Barbados Cloud Observatory.
 
@@ -547,14 +556,16 @@ One of the questions that motivated the campaign was whether the energy export b
 
 %Other questions emerged only from the observations themselves. What sets the sharpness of the CWV gradient at the edges of the ITCZ, and is the 48 mm contour special? Why do the northern and southern edges differ so markedly, what causes the strong CWV perturbations at the northern margin, and why are these perturbations often free of deep convection?
 
-Like any campaign overview, this paper does not answer these questions but provides the basis for addressing them. We have described the questions that guided the data collection, the data themselves, and how to access them, use the flight segmentation, and find further information on the campaign website. Although the observations are limited to a single region and season, their close links to EarthCARE, the limited-area simulations and global storm-resolving models should allow the results to be extrapolated to other regions and periods. We hope these data to be useful for a broad range of questions, not only for evaluating models and satellite retrievals, but above all for testing hypotheses about the impact and drivers of mesoscale structures in the deep tropics. Together with the GATE observations collected fifty years earlier, they also provide a rare opportunity to test hypotheses about how the tropical atmosphere responds to a changing climate.
+Like any campaign overview, this paper does not answer these questions but provides the basis for addressing them. We have described the questions that guided the data collection, the data themselves, and how to access them, use the flight segmentation, and find further information on the campaign website. Although the observations are limited to a single region and season, their close links to EarthCARE, the LAM simulations and global storm-resolving models should allow the results to be extrapolated to other regions and periods. We hope these data to be useful for a broad range of questions, not only for evaluating models and satellite retrievals, but above all for testing hypotheses about the impact and drivers of mesoscale structures in the deep tropics. Together with the GATE observations collected fifty years earlier, they also provide a rare opportunity to test hypotheses about how the tropical atmosphere responds to a changing climate.
 
 \dataavailability{
     %% TODO: 
     %% Improve this description--at the moment only a placeholder.
     %% Data Browser and the relevant DOIs once these are finalised.
     %% Add statement on how to access VELOX and specMACS data, which are not yet publicly available.
-    PERCUSION data are distributed via IPFS and the ORCESTRA Data Browser.} 
+    PERCUSION data are distributed via IPFS and the ORCESTRA Data Browser.
+    The specMACS data used for this work can be made available under request.
+} 
 
 
 %% \codeavailability{}
@@ -565,7 +576,8 @@ Like any campaign overview, this paper does not answer these questions but provi
 \competinginterests{TEXT} %% this section is mandatory even if you declare that no competing interests are present
 
 \begin{acknowledgements}
-TEXT
+% TODO: complete
+This research has been supported by the European Space Agency (grant nos. 4000145500/24/NL/SC, 4000147848/25/I/AG, and 4000144997/24/I-NS), and the Deutsches Zentrum für Luft- und Raumfahrt (grant no. MABAK). This project has received funding from Horizon Europe program under grant agreement no. 101137680 via project CERTAINTY (Cloud-aERosol inTeractions \& their impActs IN The earth sYstem).
 \end{acknowledgements}
 
 
