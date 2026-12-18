@@ -86,16 +86,17 @@
 \Author[A]{Martin S.}{Singh}
 \Author[T]{Annett}{Skupin}
 \Author[D,U]{Anja}{Stallmach}
-\Author[U,d]{Anna}{Weber}
+\Author[U,D]{Anna}{Weber}
 \Author[F]{Allison A.}{Wing}
 \Author[M,I]{Marius}{Winkler}
 \Author[D]{Martin}{Wirth}
 \Author[L]{Kevin}{Wolf}
-\Author[M, k]{Yuting}{Wu}
+\Author[M,K]{Yuting}{Wu}
 \Author[U,D]{Sabrina}{Zechlau}
 \Author[U]{Tobias}{Zinner}
 \Author[X]{Martin}{Z{\"o}ger}
 
+%% The [] brackets identify the author with the corresponding affiliation. 1, 2, 3, etc. should be inserted.
 \affil[L]{Leipzig Institute for Meteorology, Leipzig University, Leipzig, Germany}
 \affil[M]{Max Planck Institute for Meteorology, Hamburg, Germany}
 \affil[D]{Deutsches Zentrum für Luft- und Raumfahrt, Institut für Physik der Atmosphäre, Oberpfaffenhofen, Germany}
@@ -104,7 +105,6 @@
 \affil[P]{Laboratoire de Météorologie Dynamique/IPSL, Sorbonne Université, École Normale Supérieure, École Polytechnique, CNRS, Paris, France}
 \affil[T]{Leibniz Institute for Tropospheric Research (TROPOS), Leipzig, Germany}
 \affil[K]{Deutsches Klimarechenzentrum GmbH (DKRZ), Hamburg, Germany}
-\affil[k]{now at: Deutsches Klimarechenzentrum GmbH (DKRZ), Hamburg, Germany}
 \affil[C]{Caribbean Institute for Meteorology and Hydrology (CIMH), Bridgetown, Barbados}
 \affil[V]{Department of Geoscience and Remote Sensing, Delft University of Technology, Delft, the Netherlands}
 \affil[F]{Department of Earth, Ocean and Atmospheric Science, Florida State University, Tallahassee, FL, USA}
@@ -115,8 +115,7 @@
 \affil[S]{University of St Andrews, St Andrews, United Kingdom}
 \affil[X]{Flight Experiments, Instrumentation and Data Science , German Aerospace Center (DLR), Oberpfaffenhofen, Germany}
 \affil[Z]{Lycée Baimbridge, Les Abymes, Guadeloupe, France}
-\affil[d]{now at: Deutsches Zentrum für Luft- und Raumfahrt, Institut für Physik der Atmosphäre, Oberpfaffenhofen, Germany}
-%% The [] brackets identify the author with the corresponding affiliation. 1, 2, 3, etc. should be inserted.
+
 
 
 \runningtitle{PERCUSION’s contribution to ORCESTRA}
@@ -136,7 +135,9 @@
 
 
 \begin{abstract}
-Mesoscale structures in the tropical atmosphere, from cloud clusters to regions of weak surface winds, are thought to influence the tropical energy budget and circulation. Yet these structures remain difficult to observe comprehensively. Here, we present the PERCUSION campaign, which in August and September 2024 used the German High Altitude and Long Range Research Aircraft (HALO), configured as a flying cloud observatory, to sample the Atlantic Intertropical Convergence Zone (ITCZ) and its adjacent subsiding regions. During 23 research flights, based first in the eastern Atlantic (Sal, Cabo Verde) and then in the western Atlantic (Barbados), HALO followed a systematic flight strategy: circular flight paths with regular dropsonde releases were placed at the edges and in the centre of the ITCZ, identified as the region of high column water vapour (CWV). Of the 90 dropsonde circles, 87 yielded profiles of area-averaged vertical velocity. The observations span the full transition from the dry, subsiding regions outside the ITCZ to the moist, ascending regions inside it. To demonstrate the scientific potential of the data, three case studies were analysed illustrating the substantial day-to-day variability of the ITCZ's mesoscale structure, including a day on which high CWV coincided with little deep convection in the ITCZ centre. The resulting dataset provides a benchmark for testing theories and for evaluating satellite retrievals and storm-resolving simulations.
+Mesoscale structures in the tropical atmosphere, from cloud clusters to regions of weak surface winds, are thought to influence the tropical energy budget and circulation. Yet these structures remain difficult to observe comprehensively. Here, we present the PERCUSION campaign, which in August and September 2024 used the German High Altitude and Long Range Research Aircraft (HALO), configured as a flying cloud observatory, to sample the Atlantic Intertropical Convergence Zone (ITCZ) and its adjacent subsiding regions. 
+Flight planning for PERCUSION's 23 research flights, based first in the eastern Atlantic (Sal, Cabo Verde) and then in the western Atlantic (Barbados), followed a set of predefined rules. Circular flight paths with regular dropsonde releases were placed to sample the edges and centre of the ITCZ, identified as the region of high column water vapour (CWV).
+Of the 90 dropsonde circles, 87 yielded profiles of area-averaged vertical velocity. The observations span the full transition from the dry, subsiding regions outside the ITCZ to the moist, ascending regions inside it. To demonstrate the scientific potential of the data, three case studies were analysed, illustrating the substantial day-to-day variability of the ITCZ's mesoscale structure, including a day on which high CWV coincided with little deep convection in the ITCZ centre. The resulting dataset provides a benchmark for testing theories and for evaluating satellite retrievals and storm-resolving simulations.
 % TODO: include more on ocean depending on VELOX.
 \end{abstract}
 
@@ -151,8 +152,8 @@ The Global Atmospheric Research Program (GARP) Atlantic Tropical Experiment (GAT
 It set out to ``explore the mechanism by which solar heat stored in the tropical oceans drives the global circulation of the atmosphere, and to incorporate this mechanism into numerical models'' \citep{kuettnerGeneralDescriptionCentral1974}.
 A key motivation of GATE was the recognition that deep convective clouds, while being fundamental to the tropical circulation \citep{riehlHeatBalanceEquatorial1958}, ``slip through the mesh'' of the synoptic-scale observing network \citep{kuettnerGeneralDescriptionCentral1974}.
 To analyse the effect of deep convective clouds, or smaller-scale weather systems, on the large-scale circulation was therefore one of the primary objectives.
-The results of GATE revealed that convective and large-scale processes are not well separated, but  rather that complex structures on the mesoscale exist that need to be accounted for \citep{houzejr.ConvectionGATE1981}.
-Despite these findings, the assumption that small and large spatial scales can be clearly separated has remained a central tenet of the theoretical understanding of tropical climate, as encapsulated by model parameterisations of convection that largely neglect mesoscale processes governing convective organisation.
+The results of GATE revealed that convective and large-scale processes are not well separated, but rather that complex structures on the mesoscale exist that need to be accounted for \citep{houzejr.ConvectionGATE1981}.
+Despite these findings, the assumption that small and large spatial scales can be clearly separated has remained a central tenet of the theoretical understanding of tropical climate, as encapsulated by model parameterisations of convection that largely neglect mesoscale processes governing convective organisation \citep[e.g.,][]{Arakawa1974}.
 This framework has captured many aspects of anthropogenic climate change.
 However, increasing regional discrepancies between observed and simulated changes have renewed the attention on mesoscale processes and their coupling to both small and large scales \citep{shawOtherClimateCrisis2025}.
 
