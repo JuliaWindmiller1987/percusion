@@ -9,6 +9,7 @@ import pandas as pd
 import numpy as np
 import xarray as xr
 import copy
+import re
 
 # %%
 import percusion
@@ -23,6 +24,7 @@ abbreviations = {
     "cvao_overpass": "CVAO",
     "ec_underpass": "EC",
     "meteor_overpass": "METEOR",
+    "meteor_coordination": "METEOR",
     "pace_underpass": "PACE",
     "atr_coordination": "ATR",
     "circle": " ",
@@ -60,11 +62,11 @@ def count_events(x, num_long_enough_on_track=0):
 
 def specified_events(flight_info, specified_kinds):
     list_of_spec_kinds = []
-    for e in return_as_list(flight_info["events"]):
+    for e in flight_info["events"]:
         if e in specified_kinds:
             list_of_spec_kinds.append(e)
 
-    for s in return_as_list(flight_info["segments"]):
+    for s in flight_info["segments"]:
         if s in specified_kinds:
             list_of_spec_kinds.append(s)
     return list_of_spec_kinds
@@ -116,6 +118,59 @@ def count_all_occurrences(flights, specified_kinds):
     return count_events(abbreviate_kinds(all_occurrences))
 
 
+import re
+
+pattern_overpass = re.compile(r"including .*METEOR overpass")
+
+dic_coordination_platform_to_kind = {
+    "ATR": "atr_coordination",
+    "BCO": "bco_overpass",
+    "CVAO": "cvao_overpass",
+    "EC": "ec_underpass",
+    "PACE": "pace_underpass",
+}
+
+
+def count_coordination_events(flight_info, coordination_platform):
+
+    if coordination_platform == "METEOR":
+        return count_meteor_coordination_events(flight_info)[0]
+
+    else:
+        coordination_kind = dic_coordination_platform_to_kind[coordination_platform]
+
+        num_coordination = 0
+        for seg in flight_info["segments"]:
+            if coordination_kind in seg["kinds"]:
+                num_coordination += 1
+        for ev in flight_info["events"]:
+            if coordination_kind in ev["kinds"]:
+                num_coordination += 1
+        return num_coordination
+
+
+def count_meteor_coordination_events(flight_info):
+
+    num_coordination = 0
+    num_meteor_circles = 0
+    num_meteor_overpasses = 0
+
+    for seg in flight_info["segments"]:
+        if {"circle", "meteor_coordination"} <= set(seg["kinds"]):
+            num_meteor_circles += 1
+            if any(pattern_overpass.search(remark) for remark in seg["remarks"]):
+                print("Skip to avoid double counting METEOR overpass.")
+            else:
+                num_coordination += 1
+
+    for ev in flight_info["events"]:
+        if {"meteor_overpass"} <= set(ev["kinds"]):
+            num_meteor_overpasses += 1
+            num_coordination += 1
+
+    return num_coordination, num_meteor_circles, num_meteor_overpasses
+
+
 # %%
 
 flights = get_flight_segments()["HALO"]
@@ -130,10 +185,17 @@ flight_ids = list(flights.keys())
 
 flights_ds_circles = copy.deepcopy(flights)
 
-for flight in flights.keys():
+circle_dic = {}
 
-    for i_seg, seg in enumerate(flights[flight]["segments"]):
+for flight_id, flight_info in flights_ds_circles.items():
+
+    num_circles = 0
+    num_circles_with_vertical_motion = 0
+    num_circles_without_dropsonde_data = 0
+
+    for i_seg, seg in enumerate(flight_info["segments"]):
         if "circle" in seg["kinds"]:
+            num_circles += 1
             if seg["segment_id"] in dropsondes.circle_id.values:
 
                 num_nan_wvel = np.sum(
@@ -146,20 +208,33 @@ for flight in flights.keys():
 
                 if num_nan_wvel / dropsondes.altitude.size == 1.0:
                     print(
-                        f"Flight {flight} has circle segment {seg['segment_id']} with no vertical motion data in dropsonde dataset."
+                        f"Flight {flight_id} has circle segment {seg['segment_id']} with no vertical motion data in dropsonde dataset."
                     )
 
                 else:
-                    flights_ds_circles[flight]["segments"][i_seg]["kinds"] = seg[
+                    flights_ds_circles[flight_id]["segments"][i_seg]["kinds"] = seg[
                         "kinds"
                     ] + ["omega_c"]
+                    num_circles_with_vertical_motion += 1
+
             else:
                 print(
-                    f"Flight {flight} has circle segment {seg['segment_id']} not in dropsonde dataset."
+                    f"Flight {flight_id} has circle segment {seg['segment_id']} not in dropsonde dataset."
                 )
                 print(f"Segment name: {seg['name']}, Remarks: {seg['remarks']}")
+                num_circles_without_dropsonde_data += 1
 
-flights = flights_ds_circles
+            circle_dic[flight_id] = {
+                "num_circles": num_circles,
+                "num_circles_with_vertical_motion": num_circles_with_vertical_motion,
+                "num_circles_without_dropsonde_data": num_circles_without_dropsonde_data,
+            }
+
+# %%
+
+df = pd.DataFrame.from_dict(circle_dic, orient="index")
+df.sum()
+# flights = flights_ds_circles
 # %%
 
 events = [
@@ -174,30 +249,16 @@ segments = [
     for s in flight["segments"]
 ]
 
-coordination_kinds = ["atr_coordination"] + list_of_kinds(events)
+coordination_kinds = ["atr_coordination"] + [
+    k for k in list_of_kinds(events) if k not in "meteor_overpass"
+]
+
 
 # %%
 
 campaign_start = flights[flight_ids[0]]["takeoff"]
 campaign_end = flights[flight_ids[-1]]["landing"]
 halo_position = halo_position.sel(time=slice(campaign_start, campaign_end))
-
-# %%
-
-print_occurrences = [
-    "circle",
-    "omega_c",
-    "ec_underpass",
-    "bco_overpass",
-    "cvao_overpass",
-    "meteor_overpass",
-    "pace_underpass",
-    "atr_coordination",
-]
-
-for kind in print_occurrences:
-    print(f"{kind}: {count_all_occurrences(flights, [kind])}")
-
 
 # %% EarthCARE underpasses with flight segments
 
@@ -242,6 +303,35 @@ print(
 print(
     f"Number of EarthCARE underpasses with flight segments at least {on_earthcare_plan_min} on one side: {num_long_enough_on_one_side}"
 )
+
+# %%
+
+coordination_dict = {}
+
+for flight_id, flight_info in flights.items():
+    coordination_dict[flight_id] = {}
+    coordination_array = []
+
+    for coordination_platform in list(dic_coordination_platform_to_kind.keys()) + [
+        "METEOR"
+    ]:
+
+        count = count_coordination_events(flight_info, coordination_platform)
+
+        if count == 1:
+            if coordination_platform == "EC":
+                on_ec_count = sum(dic_flight_long_enough_on_track[flight_id])
+                coordination_array.append(
+                    f"{coordination_platform}$^{{{on_ec_count}}}$, "
+                )
+            else:
+                coordination_array.append(f"{coordination_platform}, ")
+        elif count > 1:
+            coordination_array.append(f"{coordination_platform} ({count}), ")
+
+    coordination_dict[flight_id] = "".join(coordination_array).rstrip(", ")
+
+
 # %%
 # Extract flight dates from metadata
 flight_data = []
@@ -278,8 +368,8 @@ for flight_id, flight_info in flights.items():
     if error_msg not in [None, ""]:
         print(f"Warning for flight {flight_id}: {error_msg}")
 
-    n_circles = len(specified_events(flight_info, ["circle"]))
-    n_ds_circles = len(specified_events(flight_info, ["omega_c"]))
+    n_circles = circle_dic[flight_id]["num_circles"]
+    n_ds_circles = circle_dic[flight_id]["num_circles_with_vertical_motion"]
 
     if flight_id in dic_flight_long_enough_on_track.keys():
         num_long_enough_on_track = sum(dic_flight_long_enough_on_track[flight_id])
@@ -297,12 +387,7 @@ for flight_id, flight_info in flights.items():
             "Take-off": f"{takeoff_time.strftime("%H:%M")} ({start_and_end_locations['takeoff']})",
             "Landing": f"{landing_time.strftime("%H:%M")} ({start_and_end_locations['landing']})",
             "Duration": f"{duration_min // 60}:{duration_min % 60:02d}",
-            "Coordination": ", ".join(
-                count_events(
-                    abbreviate_kinds(specified_events(flight_info, coordination_kinds)),
-                    num_long_enough_on_track,
-                )
-            ),
+            "Coordination": coordination_dict[flight_id],
             "Circles": f"{n_circles} ({n_ds_circles})",
         }
     )
@@ -323,11 +408,14 @@ caption = (
     "(SAL: Sal, Cabo Verde; BB: Barbados), and durations are in hours and minutes (h:min). "
     "The \\textit{Coordination} column lists the platforms coordinated with during each flight. "
     "Numbers in brackets indicate repeated coordination events with the same platform. "
-    "For EarthCARE (EC), the superscript indicates how long HALO flew along the EarthCARE track "
+    "For METEOR, each overpass and each circle around the ship counts as one coordination event, but "
+    "an overpass happening on or very close to a circle track does not count as a separate event. "
+    "For EarthCARE (EC), the superscript indicates how long HALO flew (at constant altitude) along the EarthCARE track "
     "around the overpass: 2 if it did so for at least ten minutes both before and after the "
     "overpass, 1 if only on one side, and 0 otherwise. "
     "The \\textit{Circles} column shows how many circles were flown during the flight. "
     "The number of circles for which vertical motion was calculated is given in brackets."
+    "#TODO: Add coordination with CELLO / the King Air"
 )
 
 # Convert to LaTeX table
