@@ -16,6 +16,8 @@ from percusion.utils import (
     halo_plot_dic,
     segment_kind_dic,
     event_kinds_dic,
+    bco_coord,
+    cvao_coord,
 )
 import pandas as pd
 
@@ -220,6 +222,37 @@ for level, color in zip(tcwv_levels, tcwv_colors):
         plt.Line2D([0], [0], color=color, linewidth=4, label=f"CWV {level} mm")
     )
     labels.append(f"CWV {level} mm")
+
+obs_dic = {
+    "BCO": {
+        "lat": bco_coord[0],
+        "lon": bco_coord[1],
+        "xytext": (10, 30),
+    },
+    "CVAO": {
+        "lat": cvao_coord[0],
+        "lon": cvao_coord[1],
+        "xytext": (-30, 30),
+    },
+}
+
+for obs_name, obs_props in obs_dic.items():
+    ax.annotate(
+        obs_name,
+        xy=(obs_props["lon"], obs_props["lat"]),  # where the line starts (lon, lat)
+        xytext=obs_props["xytext"],  # label offset in points (right, up)
+        textcoords="offset points",
+        color="k",
+        ha="left",
+        va="bottom",
+        arrowprops=dict(
+            arrowstyle="-",  # plain line, no arrowhead
+            color="k",
+            shrinkA=2,  # small gap at the text end
+            shrinkB=1,  # line touches the coordinate exactly
+        ),
+        zorder=50,
+    )
 
 
 ax.legend(handles, labels, loc="lower left", frameon=False)
