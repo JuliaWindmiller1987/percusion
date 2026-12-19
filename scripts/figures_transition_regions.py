@@ -229,7 +229,7 @@ plt.ylim(30, bins[-1])
 plt.xlim(0, 0.08)
 plt.legend(frameon=False)
 
-ax[1].set_xlabel("PDF")
+ax[1].set_xlabel("PDF / mm$^{-1}$")
 
 #
 
