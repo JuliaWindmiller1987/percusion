@@ -104,7 +104,7 @@ ds_hamp_radar = open_dataset("hamp_radar").sel(
 )
 
 # %%
-cloud_mask = xr.where(ds_hamp_radar["radar_reflectivity"] > 1e-5, 1, 0)
+cloud_mask = xr.where(ds_hamp_radar["radar_reflectivity"] > 1e-3, 1, 0)
 
 
 # %%
