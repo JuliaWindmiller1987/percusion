@@ -40,7 +40,7 @@
 \Author[T]{Holger}{Baars}
 \Author[M]{Clara}{Bayley}
 \Author[D]{Tanja}{Bodenbach}
-\Author[H]{Janina}{Böhmeke}
+\Author[H]{Janina}{Bömeke}
 \Author[M]{Björn}{Brügmann}
 \Author[O]{Tim}{Carlsen}
 \Author[O]{Robert O.}{David}
@@ -288,11 +288,11 @@ Additional in situ measurements of temperature, humidity, and pressure at flight
 \subsection{Data distribution}
 \label{sec:data_distribution}
 
-As part of PERCUSION, a decentralised data distribution strategy was introduced for HALO to ensure that scientific datasets are openly accessible, verifiable and resilient. Moving away from traditional central servers, this approach uses the InterPlanetary File System (IPFS), which operates on two core principles:
+As part of PERCUSION, a decentralised data distribution strategy was introduced to ensure that scientific datasets are openly accessible, verifiable and resilient. Rather than relying on a single central data portal, this approach uses the InterPlanetary File System (IPFS), which operates on two core principles:
 
 \begin{itemize}
-    \item Content addressing: datasets are identified and referenced by a unique, cryptographically secure content identifier (CID) derived from the content itself, which acts as an immutable fingerprint. Any change to the data therefore results in a new CID, ensuring that any analysis can be traced back to exactly the data it used.
-    \item Data lookup by CID in a peer-to-peer network: IPFS provides protocols to find and exchange data in a network. As the CID is sufficient to identify the data and verify their integrity, any computer can serve the data.
+    \item Content addressing: datasets are identified and referenced by a unique, cryptographic hash based content identifier (CID) derived from the content itself, which acts as an immutable fingerprint. Any change to the data therefore results in a new CID, ensuring that any analysis can be traced back to exactly the data it used.
+    \item Data lookup by CID in a peer-to-peer network: IPFS provides protocols to find and exchange data in a network. As the CID is sufficient to identify the data and verify their integrity, any computer holding the data can serve the data.
 \end{itemize}
 
 We first used the peer-to-peer capability of IPFS for on-site data sharing during the field campaign. To increase retrievability and ensure long-term availability, we continue to use IPFS with multiple independent, well-connected server locations (currently the German Climate Computing Center (DKRZ), the Gesellschaft für wissenschaftliche Datenverarbeitung mbH Göttingen (GWDG) and other partner institutions), so that there is no single point of failure.
@@ -321,7 +321,7 @@ During the flights, HALO typically operated at altitudes between 10.5 and 14.0\,
 According to the BAHAMAS measurements, about 23\,\unit{\%} of the time on station was spent near flight level (FL) 410 (mean altitude of about 12.5\,\unit{km}), 28\,\unit{\%} near FL\,430 (13.1\,\unit{km}) and 31\,\unit{\%} near FL\,450 (13.8\,\unit{km}).
 Coordination with the ATR and the INCAS King Air took place at lower altitudes, near FL\,350 (10.7\,\unit{km}), which accounts for about 5\,\unit{\%} of the time.
 
-While a brief overview of these research flights is provided below, more detailed information on each flight can be found in the respective flight reports, which are available on the campaign website (\href{https://orcestra-campaign.org}).
+While a brief overview of these research flights is provided below, more detailed information on each flight can be found in the respective flight reports, which are available on the campaign website (\href{https://orcestra-campaign.org}{https://orcestra-campaign.org}).
 These reports are also referenced in Table~\ref{tab:flights}. They provide information on each flight, including the flight plan, videos of the actual flight route superimposed on satellite imagery, descriptions of the general weather conditions, impressions during the flight, status reports on the instruments and data quicklooks. The website was actively developed throughout the campaign. 
 
 \input{tables/flight_overview_table.tex} %maybe it would be also nice to include the total number of successfull sondes released during each mission ?
@@ -347,7 +347,7 @@ Three circles had fewer than six dropsondes in total.
 For one circle, during flight \href{https://orcestra-campaign.org/reports/HALO-20240821a.html}{HALO-20240821a}, air traffic control did not permit dropsonde releases because of too much air traffic.
 For the other two circles (the circle coordinated with the ATR during flight \href{https://orcestra-campaign.org/reports/HALO-20240827a.html}{HALO-20240827a} and the first circle of flight \href{https://orcestra-campaign.org/reports/HALO-20240914a.html}{HALO-20240914a}), a failure of the dropsonde system left data from only four and three sondes, respectively.
 
-To enable an easy and reproducible analysis of the key elements of the flights, the flight segmentation system developed for the EUREC4A campaign \citep{konowEUREC4AsHALO2021} was refined. Based on that system, the individual flights were categorised manually. The system distinguishes between segments and events. Segments are defined by start and end timestamps (e.g. the flight along the EarthCARE ground track), while events are defined as specific occurrences during a flight (e.g. the time of the EarthCARE underpass) and marked by a single timestamp. Both segments and events are categorised according to their 'kind'. They are organised hierarchically and are not mutually exclusive. The results of the flight segmentation are provided in YAML format, which is both human- and machine-readable, can be read with standard tools in most programming languages, and can be easily accessed in Python via the \textit{pyorcestra} package.
+To enable an easy and reproducible analysis of the key elements of the flights, the flight segmentation system developed for the EUREC4A campaign \citep{konowEUREC4AsHALO2021} was refined. Based on that system, the individual flights were categorised manually. The system distinguishes between segments and events. Segments are defined by start and end timestamps (e.g. the flight along the EarthCARE ground track), while events are defined as specific occurrences during a flight (e.g. the time of the EarthCARE underpass) and marked by a single timestamp. Both segments and events are categorised according to their 'kind'. They are organised hierarchically and are not mutually exclusive. The results of the flight segmentation are provided in YAML format, which is both human- and machine-readable, can be read with standard tools in most programming languages, and can be easily accessed in Python via the \textit{orcestra} package.
 
 Throughout the campaign, systematic adaptations to the generic flight strategy were necessary. These included adjustments to enable coordinated measurements with other platforms, responses to weather conditions (e.g.~avoiding severe thunderstorms), airspace restrictions, technical issues, on-board instrument calibration and validation, and targeted flight manoeuvres to test new retrieval techniques. While these factors led primarily to minor adjustments in the eastern basin, more substantial modifications were required in the western Atlantic. In particular, the combination of stricter airspace restrictions and a more variable CWV field necessitated changes to the sampling strategy. In this region, the strongest CWV gradients were frequently oriented in an east--west direction. In some cases, these gradients were either not clearly identifiable or located too far east to be reachable within the available flight time. Consequently, dropsonde circles in the western Atlantic were often aligned either east--west or in mixed east--west and north--south configurations. Nevertheless, even in cases with predominantly east--west sampling, parts of the flight track remained aligned in the north--south direction in order to maintain sufficient overlap with the EarthCARE ground track for calibration and validation purposes.
 
