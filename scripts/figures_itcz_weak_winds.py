@@ -214,6 +214,7 @@ im_wales = ds_wales_wv["RH"].plot(
     alpha=0.9,
     ax=ax_wales,
     add_colorbar=False,
+    rasterized=True,
 )
 cmap_hamp = plt.get_cmap("pink_r").copy()
 cmap_hamp.set_under((1, 1, 1, 0))
@@ -223,6 +224,7 @@ im_hamp = reflectivity.plot(
     norm=colors.LogNorm(vmin=1e-5, vmax=1e5),
     ax=ax_wales,
     add_colorbar=False,
+    rasterized=True,
 )
 ax_wales.set(ylabel="height / km", ylim=(0.5, 13))
 
@@ -313,6 +315,8 @@ for ax, label, x in zip(
 ):
     ax.set_title(label, loc="left", x=x, fontweight="bold")
 
-plt.savefig(f"{PROJECT_ROOT}/figures/figures_itcz_doldrums.png", bbox_inches="tight")
+plt.savefig(
+    f"{PROJECT_ROOT}/figures/figures_itcz_doldrums.pdf", bbox_inches="tight", dpi=300
+)
 
 # %%
