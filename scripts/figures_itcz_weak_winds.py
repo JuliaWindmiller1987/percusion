@@ -342,4 +342,97 @@ for ax, label, x in zip(
 
 plt.savefig(f"{PROJECT_ROOT}/figures/figures_itcz_doldrums.png", bbox_inches="tight")
 
+
+# %%
+
+import numpy as np
+import xarray as xr
+import matplotlib.pyplot as plt
+from mpl_toolkits.axes_grid1 import make_axes_locatable
+
+sunglint_images = xr.open_dataset(
+    f"{PROJECT_ROOT}/data/specmacs_calibrated_sunglint_images.nc"
+)
+case = xr.open_dataset(
+    f"{PROJECT_ROOT}/data/retrieval_results_HALO-20240907a_0290_circle_mid_polb_2024-09-07T16-16-03.nc"
+)
+
+time_colors = dict(
+    zip(
+        np.append(sunglint_images.time.values, case.time.values),
+        ["tab:orange", "tab:purple", "tab:blue"],
+    )
+)
+border_width = 3
+
+rows, cols = (
+    case.pixel_positions.values.T
+)  # image row (y) and column (x) of each retrieval point
+
+text_kw = dict(
+    color="white",
+    fontsize="small",
+    fontweight="bold",
+    path_effects=[pe.withStroke(linewidth=2.5, foreground="black")],
+)
+
+edge_label_pos = {
+    "y_min": (nx / 2, pad * ny, "center", "top", 0),
+    "y_max": (nx / 2, (1 - pad) * ny, "center", "bottom", 0),
+    "x_min": (pad * nx, ny / 2, "left", "center", 90),
+    "x_max": ((1 - pad) * nx, ny / 2, "right", "center", 90),
+}
+
+
+def add_colorbar(ax, im=None, label=""):
+    """Colorbar to the right of ax. Without im it only keeps the space free, so panels line up."""
+    cax = make_axes_locatable(ax).append_axes("right", size="5%", pad=0.05)
+    if im is None:
+        cax.axis("off")
+    else:
+        ax.figure.colorbar(im, cax=cax, label=label)
+
+
+fig, axs = plt.subplot_mosaic(
+    [["glint0", "rgb", "cth"], ["glint1", "reff", "veff"]],
+    figsize=(14, 6.5),
+    gridspec_kw={"hspace": 0.1, "wspace": 0.1},
+)
+
+# Sunglint images with their edge lengths
+for i_time, t in enumerate(sunglint_images.time.values):
+    ax, img = axs[f"glint{i_time}"], sunglint_images.sel(time=t)
+    ax.imshow(img.preview_rgb.values)
+    plt.setp(ax.spines.values(), edgecolor=time_colors[t], linewidth=border_width)
+    for edge, (x, y, ha, va, rotation) in edge_label_pos.items():
+        length = img.image_edge_length_wgs84.sel(edge=edge).item()
+        ax.text(x, y, f"{length:.1f} km", ha=ha, va=va, rotation=rotation, **text_kw)
+
+# Case-study image as the background of the four retrieval panels
+for name in ["rgb", "cth", "reff", "veff"]:
+    axs[name].imshow(case.preview_rgb.values)
+    axs[name].autoscale(False)  # keep the image limits when the points are added
+    plt.setp(
+        axs[name].spines.values(),
+        edgecolor=time_colors[case.time.values],
+        linewidth=border_width,
+    )
+
+add_colorbar(axs["rgb"])  # empty, so (a) is as wide as (c) below it
+
+im = axs["cth"].imshow(case.interpolated_stereo_height, cmap="plasma", vmin=0)
+add_colorbar(axs["cth"], im, "cloud top height [m]")
+
+scatter_kw = dict(s=2, linewidth=0, cmap="plasma", rasterized=True)
+im = axs["reff"].scatter(cols, rows, c=case.reff, vmin=1, vmax=40, **scatter_kw)
+add_colorbar(axs["reff"], im, "reff [µm]")
+im = axs["veff"].scatter(cols, rows, c=case.veff, vmin=0, vmax=0.32, **scatter_kw)
+add_colorbar(axs["veff"], im, "veff")
+
+# Axis labels and tick labels only on the outer panels
+for ax in axs.values():
+    ax.set_xlabel("Along track pixel")
+    ax.set_ylabel("Across track pixel")
+    ax.label_outer()
+
 # %%
