@@ -6,6 +6,7 @@ import numpy as np
 
 import matplotlib.pyplot as plt
 import matplotlib.colors as colors
+from matplotlib.ticker import MultipleLocator
 
 import easygems.healpix as egh
 import seaborn as sns
@@ -37,6 +38,15 @@ segment_end = np.datetime64(segment_for_plot["end"])
 # %%
 # BAHAMAS dataset
 tracks = get_halo_position().sel(time=slice(flight_start, flight_end))
+
+# %%
+# BACARDI dataset
+ds_bacardi = (
+    open_dataset("bacardi").sel(time=slice(segment_start, segment_end)).compute()
+)
+
+F_net_solar = ds_bacardi.F_down_solar - ds_bacardi.F_up_solar
+F_net_tir = ds_bacardi.F_down_terrestrial - ds_bacardi.F_up_terrestrial
 
 # %%
 # HAMP dataset
@@ -87,7 +97,6 @@ meteor_overpass_events = [
     e for e in flight["events"] if "meteor_overpass" in e["kinds"]
 ]
 
-
 # %%
 
 time_delta = np.timedelta64(20, "m")
@@ -96,16 +105,16 @@ ec_start, ec_end = ec_underpass_events[0]["time"] - np.timedelta64(
 ), ec_underpass_events[0]["time"] + np.timedelta64(20, "m")
 
 
-fig = plt.figure(figsize=(12, 8))
+fig = plt.figure(figsize=(12, 10.8))
 
 gs = fig.add_gridspec(
-    2, 2, height_ratios=[1.5, 1], width_ratios=[4, 1], hspace=0.15, wspace=0.4
+    3, 2, height_ratios=[1.5, 1, 0.6], width_ratios=[4, 1], hspace=0.12, wspace=0.4
 )
 
 ax_lam = fig.add_subplot(gs[0, 0], projection=ccrs.PlateCarree())
 ax_ds = fig.add_subplot(gs[0, 1])
-
 ax_hamp = fig.add_subplot(gs[1, :])
+ax_bacardi = fig.add_subplot(gs[2, :], sharex=ax_hamp)
 
 base_map(coastline_kwargs={"color": "w"}, ax=ax_lam)
 im = egh.healpix_show(ds_lam_sel, ax=ax_lam, alpha=1.0, cmap="Greys_r")
@@ -204,7 +213,6 @@ reflectivity_segment = reflectivity_segment.assign_coords(
 im_hamp = reflectivity_segment.plot(
     y="altitude",
     ax=ax_hamp,
-    label=f"IWV bin {bin}",
     cmap=cmap,
     norm=colors.LogNorm(vmin=1e-5, vmax=1e5),
     add_colorbar=False,
@@ -213,7 +221,9 @@ im_hamp = reflectivity_segment.plot(
 ax_hamp.set_ylabel("height / km")
 
 pos = ax_hamp.get_position()
-ax_hamp.set_position([pos.x0, pos.y0, pos.width * 0.82, pos.height])
+for ax in (ax_hamp, ax_bacardi):
+    p = ax.get_position()
+    ax.set_position([p.x0, p.y0, p.width * 0.82, p.height])
 pos = ax_hamp.get_position()
 
 cbar_width = 0.01
@@ -259,7 +269,7 @@ ax_ds.axvline(0, color="k", linestyle=":", linewidth=1, zorder=0)
 
 ax_ds.set_xlabel("vertical velocity / m s$^{-1}$")
 ax_ds.set_ylabel("height / km")
-ax_ds.set_title(" ")
+ax_ds.set_title("")
 ax_ds.set_ylim(ymin=0, ymax=13)
 ax_ds.set_xlim(xmin=-0.075, xmax=0.075)
 
@@ -267,28 +277,46 @@ cwv_circle_in_segment = circles_flight_day.sel(
     circle_id=segment_for_plot["segment_id"]
 ).iwv_mean.values
 
-cwv_circle_in_segment = circles_flight_day.sel(
-    circle_id=segment_for_plot["segment_id"]
-).iwv_mean.values
+print(f"Mean IWV in circle segment: {cwv_circle_in_segment:.2f} kg/m^2")
 
-velox_start_time = np.datetime64("2024-09-03T15:10:00")
-velox_end_time = np.datetime64("2024-09-03T15:20:00")
 
-ax_hamp.axvspan(
-    velox_start_time,
-    velox_end_time,
-    -0.025,
-    0.025,
+F_net_solar.plot.line(x="time", color="#4477AA", label="Solar", ax=ax_bacardi)
+F_net_tir.plot.line(x="time", color="#EE6677", label="TIR", ax=ax_bacardi)
+
+ax_bacardi.fill_between(
+    ds_bacardi.time.values,
+    0,
+    1,
+    where=(ds_bacardi.cloud_flag == 1).values,
+    transform=ax_bacardi.get_xaxis_transform(),
     color="k",
-    alpha=0.25,
+    alpha=0.1,
+    linewidth=0,
+    label="cloud above HALO",
 )
 
-print(f"Mean IWV in circle segment: {cwv_circle_in_segment:.2f} kg/m^2")
+ax_bacardi.set_ylim(-300, 1250)
+ax_bacardi.set_ylabel(r"$F_\mathrm{net}$ / W m$^{-2}$")
+
+ax_bacardi.legend(loc="center left", bbox_to_anchor=(1.01, 0.5), frameon=False)
+ax_bacardi.set_xlim(segment_start, segment_end)
+
+ax_bacardi.set_ylim(-300, 1150)
+ax_bacardi.yaxis.set_major_locator(MultipleLocator(250))
+
+ax_hamp.tick_params(labelbottom=False)
+ax_hamp.set_xlabel("")
+ax_hamp.xaxis.get_offset_text().set_visible(False)
+ax_bacardi.set_xlabel("time / UTC")
+ax_hamp.set_title("")  # removes xarray's automatic titles
+ax_bacardi.set_title("")
 
 sns.despine()
 
 for ax, label, x in zip(
-    [ax_lam, ax_ds, ax_hamp], ["a)", "b)", "c)"], [-0.06, -0.3, -0.05]
+    [ax_lam, ax_ds, ax_hamp, ax_bacardi],
+    ["a)", "b)", "c)", "d)"],
+    [-0.06, -0.3, -0.05, -0.05],
 ):
     ax.set_title(label, loc="left", x=x, fontweight="bold")
 
