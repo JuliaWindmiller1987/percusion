@@ -13,3 +13,5 @@ data/*
 src/percusion.egg-info
 src/percusion/__pycache__
 *.nc
+scripts/*.out
+scripts/stereo_hist.sbatch

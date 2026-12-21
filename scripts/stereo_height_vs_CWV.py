@@ -74,7 +74,7 @@ def main():
     ds_out.attrs["institution"] = (
         "Meteorological Institut, Ludwig-Maximilians-University Munich"
     )
-    ds_out.to_netcdf("stereo_height_vs_CWV_hist.nc")
+    ds_out.to_netcdf("../data/stereo_height_vs_CWV_hist.nc")
 
     # hist2d /= ntot
 
@@ -96,7 +96,7 @@ def main():
     cax = divider.append_axes("right", size="5%", pad=0.05)
     cb = plt.colorbar(cf, cax=cax, label="frequency")
     plt.tight_layout()
-    outname = "stereo_height_vs_CWV.png"
+    outname = "../figures/stereo_height_vs_CWV.png"
     plt.savefig(outname, bbox_inches="tight", dpi=300, transparent=True)
     print(f"Saved figure to {outname}")
 
