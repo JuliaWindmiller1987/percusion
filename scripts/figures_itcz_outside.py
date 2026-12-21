@@ -6,12 +6,14 @@ import numpy as np
 
 import matplotlib.pyplot as plt
 import matplotlib.colors as colors
-from matplotlib.colors import TwoSlopeNorm
-from matplotlib.ticker import FixedLocator
+
+from matplotlib.colors import LinearSegmentedColormap, TwoSlopeNorm
+from matplotlib.ticker import MultipleLocator
 
 import easygems.healpix as egh
 import seaborn as sns
 import cartopy.crs as ccrs
+import cmocean
 
 import importlib
 import percusion
@@ -64,6 +66,12 @@ ds_hamp_passiv_flight = open_dataset("hamp_radiometer").sel(
 ds_hamp_passiv_segment = ds_hamp_passiv_flight.sel(
     time=slice(segment_start, segment_end)
 )
+
+# %%
+# VELOX dataset
+bt = open_dataset("velox")["BT_2D"].sel(time=slice(segment_start, segment_end))
+bt = bt.isel(y=(bt.sizes["y"] // 2))  # select the middle row
+velox_bt_2d = bt.compute()
 
 # %%
 # LAM dataset
@@ -139,96 +147,80 @@ except KeyError:
 
 
 # %%
-
-scatter_kwargs = {
-    "s": 25,
-    "edgecolor": "k",
-    "linewidths": 1.0,
-}
-
-
-fig = plt.figure(figsize=(12, 8))
-
+fig = plt.figure(figsize=(12, 9.8))
 gs = fig.add_gridspec(
-    2, 2, height_ratios=[1.5, 1], width_ratios=[4, 1], hspace=0.15, wspace=0.4
+    3, 2, height_ratios=[1.5, 1, 0.3], width_ratios=[4, 1], hspace=0.12, wspace=0.4
 )
-
 ax_lam = fig.add_subplot(gs[0, 0], projection=ccrs.PlateCarree())
 ax_ds = fig.add_subplot(gs[0, 1])
-
 ax_hamp = fig.add_subplot(gs[1, :])
+ax_velox = fig.add_subplot(gs[2, :], sharex=ax_hamp)
 
+CBAR_WIDTH = 0.01
+
+
+def add_cbar(im, ax, label, offset=0.015):
+    pos = ax.get_position()
+    cax = fig.add_axes([pos.x1 + offset, pos.y0, CBAR_WIDTH, pos.height])
+    return fig.colorbar(im, cax=cax, orientation="vertical", label=label)
+
+
+# a) LAM CWV with HAMP CWV along track
 base_map(coastline_kwargs={"color": "k"}, ax=ax_lam)
 
-vmin, vmax, vcenter = 30, 70, 48
-norm = TwoSlopeNorm(vmin=vmin, vcenter=vcenter, vmax=vmax)
-cmap = plt.cm.Blues.copy()
-im_les = egh.healpix_show(ds_lam_sel, cmap=cmap, norm=norm, ax=ax_lam, alpha=1.0)
-
+cmap_cwv = plt.cm.Blues.copy()
+norm_cwv = TwoSlopeNorm(vmin=30, vcenter=48, vmax=70)
+im_lam = egh.healpix_show(ds_lam_sel, cmap=cmap_cwv, norm=norm_cwv, ax=ax_lam)
 egh.healpix_contour(
-    ds_lam_sel,
-    ax=ax_lam,
-    levels=[48],
-    colors="k",
-    linewidths=0.5,
-    zorder=10,
+    ds_lam_sel, ax=ax_lam, levels=[48], colors="k", linewidths=0.5, zorder=10
 )
-
-ax_lam.apply_aspect()
-pos = ax_lam.get_position()
-
-pos_ds = ax_ds.get_position()
-ax_ds.set_position([pos_ds.x0, pos.y0, pos_ds.width, pos.height])
-
-cbar_width = 0.01
-cax_lam = fig.add_axes([pos.x1 + 0.015, pos.y0, cbar_width, pos.height])
-
-cb = fig.colorbar(
-    im_les,
-    cax=cax_lam,
-    orientation="vertical",
-    label=rf"{ds_lam_sel.long_name} / {ds_lam_sel.units}",
-)
-
-mask = (tracks.time >= segment_start) & (tracks.time <= segment_end)
 
 ax_lam.plot(
-    ds_hamp_passiv_flight.lon,
-    ds_hamp_passiv_flight.lat,
-    c="k",
-    linewidth=8,
-    zorder=30,
+    ds_hamp_passiv_flight.lon, ds_hamp_passiv_flight.lat, c="k", linewidth=8, zorder=30
 )
-
 ax_lam.scatter(
     ds_hamp_passiv_flight.lon,
     ds_hamp_passiv_flight.lat,
     c=ds_hamp_passiv_flight.IWV,
-    cmap=cmap,
-    norm=norm,
+    cmap=cmap_cwv,
+    norm=norm_cwv,
     s=10,
     zorder=31,
 )
-
+in_segment = (tracks.time >= segment_start) & (tracks.time <= segment_end)
 ax_lam.plot(
-    tracks.lon.where(mask),
-    tracks.lat.where(mask),
-    color="C1",
-    zorder=32,
+    tracks.lon.where(in_segment), tracks.lat.where(in_segment), color="C1", zorder=32
+)
+ax_lam.set_title(flight_id)
+# cartopy hides set_xlabel/set_ylabel on map axes
+ax_lam.text(0.5, -0.1, "longitude", transform=ax_lam.transAxes, ha="center", va="top")
+ax_lam.text(
+    -0.07,
+    0.5,
+    "latitude",
+    transform=ax_lam.transAxes,
+    rotation=90,
+    ha="right",
+    va="center",
 )
 
+ax_lam.apply_aspect()
+pos_lam = ax_lam.get_position()
+pos_ds = ax_ds.get_position()
+ax_ds.set_position([pos_ds.x0, pos_lam.y0, pos_ds.width, pos_lam.height])
+add_cbar(im_lam, ax_lam, rf"{ds_lam_sel.long_name} / {ds_lam_sel.units}")
 
-ax_lam.set_xlabel("longitude / °")
-ax_lam.set_ylabel("latitude / °")
-ax_lam.spines[["right", "top"]].set_visible(False)
-ax_lam.legend(frameon=False, loc="lower center", bbox_to_anchor=(0.5, -0.2), ncol=4)
-ax_lam.set_title(flight_id)
+# b) circle-mean vertical velocity
+wvel_circle_sel.plot(y="altitude", ax=ax_ds, color="C1")
+ax_ds.axvline(0, color="k", linestyle=":", linewidth=1, zorder=0)
+ax_ds.set(
+    xlabel="vertical velocity / m s$^{-1}$",
+    ylabel="height / km",
+    xlim=(-0.075, 0.075),
+    ylim=(0, 13),
+)
 
-# cmap_wales = plt.get_cmap("Blues").copy()
-# cmap_wales.set_under((1, 1, 1, 0))  # transparent
-
-from matplotlib.colors import LinearSegmentedColormap
-
+# c) WALES backscatter ratio and HAMP radar reflectivity
 cmap_wales = LinearSegmentedColormap.from_list(
     "WALES_BSR",
     """#cce5ff
@@ -236,110 +228,78 @@ cmap_wales = LinearSegmentedColormap.from_list(
     #81cd43 #c2e847 #e0f323 #ffff00 #ffef00 #ffe000 #ffc426 #ffa84d #ff8833 #ff691a #f2470d
     #e62600 #d21300 #bf0000 #ac0000 #990000 #4c0000""".split(),
 )
-cmap_wales.set_under((1, 1, 1, 0))  # transparent
+cmap_wales.set_under((1, 1, 1, 0))
+cmap_hamp = plt.get_cmap("pink_r").copy()
+cmap_hamp.set_under((1, 1, 1, 0))
 
-cmap_wales_ticklocator = FixedLocator(
-    [1, 1.2, 1.4, 1.6, 1.8, 2.0, 4.0, 6.0, 8.0, 10.0, 30.0, 50.0, 70.0, 90.0]
-)
-
-ds_wales_sel_segment = ds_wales_no_wv.sel(time=slice(segment_start, segment_end))
-ds_wales_sel_segment = ds_wales_sel_segment.assign_coords(
-    altitude=ds_wales_sel_segment.altitude / 1e3
-)
-
-im_wales = ds_wales_sel_segment["bsrgl"].plot(
-    alpha=0.9,
+wales = ds_wales_no_wv["bsrgl"].sel(time=slice(segment_start, segment_end))
+wales = wales.assign_coords(altitude=wales.altitude / 1e3)
+im_wales = wales.plot(
     x="time",
-    #    levels=np.arange(0, 81, 3),
     ax=ax_hamp,
     cmap=cmap_wales,
     norm=colors.LogNorm(vmin=1, vmax=100),
+    alpha=0.9,
     add_colorbar=False,
 )
 
-
-# HAMP radar reflectivity
-
-cmap = plt.get_cmap("pink_r").copy()
-cmap.set_under((1, 1, 1, 0))  # transparent
-
-reflectivity_segment = ds_hamp_flight.radar_reflectivity.sel(
-    time=slice(segment_start, segment_end)
-)
-reflectivity_segment = reflectivity_segment.assign_coords(
-    altitude=reflectivity_segment.altitude / 1e3
-)
-
-
-im_hamp = reflectivity_segment.plot(
+refl = ds_hamp_flight.radar_reflectivity.sel(time=slice(segment_start, segment_end))
+refl = refl.assign_coords(altitude=refl.altitude / 1e3)
+im_hamp = refl.plot(
     y="altitude",
     ax=ax_hamp,
-    label=f"IWV bin {bin}",
-    cmap=cmap,
+    cmap=cmap_hamp,
     norm=colors.LogNorm(vmin=1e-5, vmax=1e5),
     add_colorbar=False,
 )
 
-ax_hamp.set_ylabel("height / km")
-
-pos = ax_hamp.get_position()
-ax_hamp.set_position([pos.x0, pos.y0, pos.width * 0.82, pos.height])
-pos = ax_hamp.get_position()
-
-cbar_width = 0.01
-cax_wv = fig.add_axes([pos.x1 + 0.015, pos.y0, cbar_width, pos.height])
-
-
-cb = fig.colorbar(
-    im_hamp,
-    cax=cax_wv,
-    orientation="vertical",
-    label=r"$Z_e$ / mm$^6$ m$^{-3}$",
-)
-
-ax_hamp.axvline(exit_times[0].values, color="k", linestyle="-", linewidth=1, zorder=30)
-
+ax_hamp.axvline(exit_times[0].values, color="k", linewidth=1, zorder=30)
 ax_hamp.axvline(
     enter_times[-1].values, color="k", linestyle="--", linewidth=1, zorder=30
 )
+ax_hamp.set_ylim(0.5, 11)
+ax_hamp.set_ylabel("height / km")
 
 
-cax_wales = fig.add_axes([pos.x1 + 0.095, pos.y0, cbar_width, pos.height])
-cb_wales = fig.colorbar(
-    im_wales,
-    cax=cax_wales,
-    orientation="vertical",
-    label=r"total backscatter ratio / ",
+# d) VELOX brightness temperature
+im_velox = velox_bt_2d.plot.imshow(
+    x="time", ax=ax_velox, cmap=cmocean.cm.thermal, vmin=8, vmax=22, add_colorbar=False
 )
+ax_velox.set_ylabel("swath / pixel")
+ax_velox.yaxis.set_major_locator(MultipleLocator(200))
 
 
-wvel_circle_sel.plot(y="altitude", ax=ax_ds, label="Vertical velocity", color="C1")
+# shared time axis for c) and d), colour bars
+for ax in (ax_hamp, ax_velox):
+    p = ax.get_position()
+    ax.set_position([p.x0, p.y0, p.width * 0.82, p.height])
 
-cwv_circle_in_segment = circles_flight_day.sel(
-    circle_id=segment_for_plot["segment_id"]
-).iwv_mean.values
+ax_velox.set_xlim(segment_start, segment_end)
+ax_hamp.tick_params(labelbottom=False)
+ax_hamp.set_xlabel("")
+ax_hamp.xaxis.get_offset_text().set_visible(False)
+ax_velox.set_xlabel("time / UTC")
 
-ax_ds.axvline(0, color="k", linestyle=":", linewidth=1, zorder=0)
+add_cbar(im_hamp, ax_hamp, r"$Z_e$ / mm$^6$ m$^{-3}$")
+add_cbar(im_wales, ax_hamp, "total backscatter ratio", offset=0.095)
+cb_velox = add_cbar(im_velox, ax_velox, r"$T_\mathrm{B}$ / °C")
+cb_velox.set_ticks([10, 15, 20])
 
-ax_ds.set_xlabel("vertical velocity / m s$^{-1}$")
-ax_ds.set_ylabel("height / km")
-ax_ds.set_title(" ")
-ax_ds.set_ylim(ymin=0, ymax=13)
-ax_ds.set_xlim(xmin=-0.075, xmax=0.075)
-
-ax_hamp.set_ylim(ymin=0.5, ymax=11)
-
-# plt.suptitle(flight_id)
 
 sns.despine()
 
+for ax in (ax_ds, ax_hamp, ax_velox):
+    ax.set_title("")
 for ax, label, x in zip(
-    [ax_lam, ax_ds, ax_hamp], ["a)", "b)", "c)"], [-0.06, -0.3, -0.05]
+    [ax_lam, ax_ds, ax_hamp, ax_velox],
+    ["a)", "b)", "c)", "d)"],
+    [-0.06, -0.3, -0.05, -0.05],
 ):
     ax.set_title(label, loc="left", x=x, fontweight="bold")
 
-
-plt.savefig(f"{PROJECT_ROOT}/figures/figures_itcz_outside.png", bbox_inches="tight")
+plt.savefig(
+    f"{PROJECT_ROOT}/figures/figures_itcz_outside.png", dpi=300, bbox_inches="tight"
+)
 
 # %%
 
@@ -429,4 +389,8 @@ for t0, t1 in tslices:
         f"Gradient of IWV in first 3 minutes: {(window_cwv_delta / window_dist_deg):.2f} mm/°"
     )
 
+
+# %%
+
+velox_bt_2d.plot.imshow(x="time", cmap=cmocean.cm.thermal, vmin=8, vmax=22)
 # %%
