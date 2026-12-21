@@ -10,9 +10,9 @@ DATASETS = {
     "hamp_radar": "ipfs://bafybeifxtmq5mpn7vwiiwl4vlpoil7rgm2tnhmkeyqsyudleqegxzvwl3a",
     "hamp_radiometer": "ipfs://bafybeihvsq73hokuex44oueqvnotaeoikwcs5yyiydtc777td2ldcm6z4y",
     "bacardi": "ipfs://bafybeic7yakug2r2dbxsk6b5oi7ajvztlxu3agk3dsaho6rc5weaod6qdy",
-    # WALES
     "wales": "ipfs://bafybeiewqjllj2nbeop3vzwev5t2qhueyulvct2acdig4hkcvechnlkhkq",
     "wales_wv": "ipfs://bafybeifqk5fkmli4kqjflfoqa5pptrvhsjsiv2jknxh3rxxu2ehsgsg65i",
+    "specmacs": "ipfs://bafybeibpr5ce6g2ktcdsjkgpwey7oh64oifqnf3l5ezrxevpu4tl2gf6bq",
     # Model
     "lam": "https://eerie.cloud.dkrz.de/datasets/orcestra_1250m_2d_hpz12/kerchunk",
 }

@@ -55,6 +55,8 @@ def calc_streamfunction(ds_ds, smooth_sigma=None):
     return psi
 
 
+bins = utils.iwv_bins
+
 # %%
 # HAMP (passive)
 
@@ -63,16 +65,6 @@ hamp_radiometer_orcestra = open_dataset("hamp_radiometer").sel(
 )
 
 iwv_hamp_orcestra = hamp_radiometer_orcestra["IWV"]
-iwv_xmin, iwv_xmax = float(iwv_hamp_orcestra.quantile(0.05).values), float(
-    iwv_hamp_orcestra.quantile(0.95).values
-)
-
-iwv_xmin, iwv_xmax = np.round([iwv_xmin, iwv_xmax], 0)
-
-# %%
-
-bins = np.arange(iwv_xmin, iwv_xmax + 1, 1.0)
-bin_centers = (bins[:-1] + bins[1:]) / 2
 
 # %%
 # Dropsondes
@@ -128,7 +120,7 @@ es = 611.2 * np.exp(
 ds_wales_wv["RH"] = 100 * e / es
 
 # %%
-# specMACS stereo heights
+# specMACS stereo heights (calculated separately due to large data size, see scripts/stereo_height_vs_CWV.py)
 
 specmacs_stereo_heights = xr.open_dataset(
     PROJECT_ROOT / "data" / "stereo_height_vs_CWV_hist.nc"

@@ -2,38 +2,26 @@ import xarray as xr
 import numpy as np
 import matplotlib.pyplot as plt
 from mpl_toolkits.axes_grid1 import make_axes_locatable
-
-
-def get_hamp_radiometer_data():
-    ds = xr.open_dataset(
-        "ipfs://bafybeihvsq73hokuex44oueqvnotaeoikwcs5yyiydtc777td2ldcm6z4y",
-        engine="zarr",
-    )
-    return ds
-
-
-def get_stereo_data(
-    data_path="ipfs://bafybeibpr5ce6g2ktcdsjkgpwey7oh64oifqnf3l5ezrxevpu4tl2gf6bq",
-):
-    ds = xr.open_dataset(data_path, engine="zarr")
-    return ds
+from percusion import utils
+from percusion.datasets import open_dataset
 
 
 def main():
 
-    ds_hamp = get_hamp_radiometer_data()
+    IWV_bins = utils.iwv_bins
+
+    ds_hamp = open_dataset("hamp_radiometer").sel(
+        time=slice(utils.campaign_start, utils.campaign_end)
+    )
     print(ds_hamp)
-    ds_stereo = get_stereo_data()
+    ds_stereo = open_dataset("specmacs").sel(
+        time=slice(utils.campaign_start, utils.campaign_end)
+    )
     print(ds_stereo)
 
     stereo_time = ds_stereo["time"]
     stereo_height = ds_stereo["height"]
     IWV = ds_hamp["IWV"]
-    cwv_xmin, cwv_xmax = float(IWV.quantile(0.1).values), float(
-        IWV.quantile(0.9).values
-    )
-    cwv_xmin, cwv_xmax = np.round([cwv_xmin, cwv_xmax], 0)
-    IWV_bins = np.arange(cwv_xmin, cwv_xmax + 1, 1.0)
     IWV = IWV.interp(time=stereo_time.values)
 
     valid = ~np.isnan(IWV.values) & ~np.isnan(stereo_height.values)

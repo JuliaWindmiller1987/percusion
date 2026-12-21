@@ -1,8 +1,13 @@
+import numpy as np
 import matplotlib.pyplot as plt
 import cartopy.crs as ccrs
 import xarray as xr
 import warnings
 from percusion.datasets import open_dataset
+
+iwv_bins = np.arange(
+    41, 64, 1
+)  # corresponds to 5th to 95th percentile of HAMP IWV in the campaign
 
 lon_min = -62
 lon_max = -10
