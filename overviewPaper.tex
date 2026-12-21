@@ -555,15 +555,28 @@ One of the questions that motivated the campaign was whether the energy export b
 
 Like any campaign overview, this paper does not answer these questions but provides the basis for addressing them. We have described the questions that guided the data collection, the data themselves, and how to access them, use the flight segmentation, and find further information on the campaign website. Although the observations are limited to a single region and season, their close links to EarthCARE, the accompanying LAM simulations and global storm-resolving models should allow the results to be extrapolated to other regions and periods. We hope these data to be useful for a broad range of questions, not only for evaluating models and satellite retrievals, but above all for testing hypotheses about the impact and drivers of mesoscale structures in the deep tropics. Together with the GATE observations collected fifty years earlier, they also provide a rare opportunity to test hypotheses about how the tropical atmosphere responds to a changing climate.
 
-\dataavailability{
-    %% TODO: 
-    %% Improve this description--at the moment only a placeholder.
-    %% Data Browser and the relevant DOIs once these are finalised.
-    %% Add statement on how to access VELOX and specMACS data, which are not yet publicly available.
-    PERCUSION data are distributed via IPFS and the ORCESTRA Data Browser.
-    The specMACS data used for this work can be made available under request.
-} 
 
+\dataavailability{
+    Almost all PERCUSION observations used in this study are openly available via IPFS and can be found through the ORCESTRA Data Browser (\url{https://browser.orcestra-campaign.org/}).
+    The exceptions are the specMACS sunglint images and the specMACS retrievals of surface wind speed, cloud-top height, effective droplet radius and effective variance shown in Fig.~\ref{fig:weak_winds}d and e,
+    %% TODO: confirm VELOX with Leipzig, or remove if Fig. 8d is replaced by BACARDI
+    as well as the VELOX measurements shown in Figs.~\ref{fig:at_edge_of_itcz}d and \ref{fig:deep_conv_itcz}d. These data are not yet publicly available but can be made available upon request.
+    The analyses shown here are based on the following dataset versions, identified by their content identifiers (CIDs):
+    \begin{itemize}
+        \item BAHAMAS: \url{ipfs://bafybeif52irmuurpb27cujwpqhtbg5w6maw4d7zppg2lqgpew25gs5eczm}
+        \item Dropsondes (BEACH Level~4; \citealp{gloecknerBEACHBarbadosEastern2026}): \url{ipfs://bafybeibgeeqs5uhmbqy4hz4v3pihrfisiklcetisxkf63d2r473szaprwi}
+        \item HAMP radar: \url{ipfs://bafybeifxtmq5mpn7vwiiwl4vlpoil7rgm2tnhmkeyqsyudleqegxzvwl3a}
+        \item HAMP radiometers: \url{ipfs://bafybeihvsq73hokuex44oueqvnotaeoikwcs5yyiydtc777td2ldcm6z4y}
+        \item BACARDI: \url{ipfs://bafybeic7yakug2r2dbxsk6b5oi7ajvztlxu3agk3dsaho6rc5weaod6qdy}
+        \item WALES backscatter ratio: \url{ipfs://bafybeiewqjllj2nbeop3vzwev5t2qhueyulvct2acdig4hkcvechnlkhkq}
+        \item WALES water vapour: \url{ipfs://bafybeifqk5fkmli4kqjflfoqa5pptrvhsjsiv2jknxh3rxxu2ehsgsg65i}
+        \item specMACS stereographic cloud-top heights: \url{ipfs://bafybeibpr5ce6g2ktcdsjkgpwey7oh64oifqnf3l5ezrxevpu4tl2gf6bq}
+    \end{itemize}
+    Using these CIDs reproduces the results shown here exactly. As the datasets continue to be improved, we encourage readers carrying out their own analyses to use the latest versions available through the ORCESTRA Data Browser.
+    The ICON LAM output \citep{fievetTropicalConvectionStormresolving2026} is available at \url{https://eerie.cloud.dkrz.de/datasets/orcestra_1250m_2d_hpz12/kerchunk}, the flight segmentation at \url{https://orcestra-campaign.github.io/flight_segmentation/} %% TODO: pin version
+    and the flight reports at \url{https://orcestra-campaign.org}.
+    GOES-16 ABI imagery was obtained from NOAA (\url{https://doi.org/10.7289/V5736P36}), AMSR2 column water vapour from the AMSR-E/AMSR2 Unified L2B Global Swath Surface Precipitation product, Version~1 (NSIDC; \url{https://doi.org/10.5067/P5MCTDH7674A}), and ERA5 column water vapour and land--sea mask from the Copernicus Climate Change Service Climate Data Store (\url{https://doi.org/10.24381/cds.adbb2d47}).
+}
 
 %% \codeavailability{}
 %% TODO: Add link to public git repository with code; Make a tag befor submission and add here.
