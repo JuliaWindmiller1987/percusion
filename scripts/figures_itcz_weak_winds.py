@@ -136,15 +136,15 @@ specmacs_case = xr.open_dataset(
     f"{PROJECT_ROOT}/data/retrieval_results_HALO-20240907a_0290_circle_mid_polb_2024-09-07T16-16-03.nc"
 )
 
-# One colour per image time, for the image borders in d) and e) and the time marks in c)
+# One colour per image time, for the image borders in d) and e) and the time marks in b)
 specmacs_times = np.append(sunglint_images.time.values, specmacs_case.time.values)
 specmacs_colors = dict(zip(specmacs_times, ["tab:orange", "tab:purple", "tab:blue"]))
 border_width = 2.5
 
 # %%
-fig = plt.figure(figsize=(12, 12.8))
+fig = plt.figure(figsize=(12, 15.5))
 gs = fig.add_gridspec(
-    3, 2, height_ratios=[1.5, 1, 1.65], width_ratios=[4, 1], hspace=0.15, wspace=0.4
+    3, 2, height_ratios=[1.5, 1, 1.65], width_ratios=[4, 1], hspace=0.45, wspace=0.4
 )
 ax_lam = fig.add_subplot(gs[0, 0], projection=ccrs.PlateCarree())
 ax_ds = fig.add_subplot(gs[0, 1])
@@ -152,6 +152,18 @@ ax_wales = fig.add_subplot(gs[1, :])
 
 # a) LAM surface wind, flight track and dropsondes
 base_map(coastline_kwargs={"color": "k"}, ax=ax_lam)
+
+right_edge = 0.90
+pos_b = ax_wales.get_position()
+map_width = right_edge - 0.075 - pos_b.x0  # 0.075 leaves room for the colorbar
+
+# height that fills this width without distorting the map
+lon0, lon1, lat0, lat1 = ax_lam.get_extent()
+fig_w, fig_h = fig.get_size_inches()
+map_height = map_width * (fig_w / fig_h) * (lat1 - lat0) / (lon1 - lon0)
+
+ax_lam.set_position([pos_b.x0, pos_b.y1 + 0.04, map_width, map_height])
+
 im = egh.healpix_show(
     sfcwind_lam,
     cmap="BrBG",
@@ -160,8 +172,6 @@ im = egh.healpix_show(
 )
 ax_lam.apply_aspect()
 pos = ax_lam.get_position()
-pos_ds = ax_ds.get_position()
-ax_ds.set_position([pos_ds.x0, pos.y0, pos_ds.width, pos.height])
 fig.colorbar(
     im, cax=add_cbar_axes(fig, pos, 0.015), label=r"$u_{\text{sfc}}$ / m s$^{-1}$"
 )
@@ -191,20 +201,9 @@ ax_lam.scatter(
     **sonde_kw,
 )
 ax_lam.legend(loc="upper left", fontsize=9)
-ax_lam.set(xlabel="longitude / °", ylabel="latitude / °", title=flight_id)
+ax_lam.set_title(flight_id)
 
-# b) Vertical velocity in the circle
-circle.wvel.plot(y="altitude", ax=ax_ds, color="k")
-ax_ds.axvline(0, color="k", linestyle=":", linewidth=1, zorder=0)
-ax_ds.set(
-    xlabel="vertical velocity / m s$^{-1}$",
-    ylabel="height / km",
-    title=" ",
-    xlim=(-0.075, 0.075),
-    ylim=(0, 13),
-)
-
-# c) WALES relative humidity, HAMP reflectivity, times of the specMACS images and doldrums sondes
+# b) WALES relative humidity, HAMP reflectivity, times of the specMACS images and doldrums sondes
 cmap_wales = plt.get_cmap("Blues").copy()
 cmap_wales.set_under((1, 1, 1, 0))
 im_wales = ds_wales_wv["RH"].plot(
@@ -226,15 +225,13 @@ im_hamp = reflectivity.plot(
     add_colorbar=False,
     rasterized=True,
 )
-ax_wales.set(ylabel="height / km", ylim=(0.5, 13))
-
-pos = ax_wales.get_position()
-ax_wales.set_position([pos.x0, pos.y0, pos.width * 0.82, pos.height])
-pos = ax_wales.get_position()
-fig.colorbar(
-    im_hamp, cax=add_cbar_axes(fig, pos, 0.015), label=r"$Z_e$ / mm$^6$ m$^{-3}$"
+ax_wales.set(
+    xlabel="time / UTC",
+    ylabel="height / km",
+    xlim=(segment_start, segment_end),
+    ylim=(0, 13.5),
 )
-fig.colorbar(im_wales, cax=add_cbar_axes(fig, pos, 0.095), label=r"RH / %")
+ax_wales.set_title("")
 
 for t, color in specmacs_colors.items():
     ax_wales.axvline(
@@ -255,12 +252,52 @@ ax_wales.scatter(
     clip_on=False,
 )
 
+# layout: b) narrower, c) next to b), colour bars below the time axis of b)
+p = ax_wales.get_position()
+ax_wales.set_position([p.x0, p.y0, p.width * 0.74, p.height])
+pos = ax_wales.get_position()
+
+ax_ds.set_position([pos.x1 + 0.07, pos.y0, ax_ds.get_position().width, pos.height])
+
+cbar_height = 0.0075
+cbar_gap = 0.04
+cbar_len = (pos.width - cbar_gap) / 2
+fig.canvas.draw()
+bottom = ax_wales.get_tightbbox().transformed(fig.transFigure.inverted()).y0
+cbar_y = bottom - 0.01 - cbar_height
+
+cax_hamp = fig.add_axes([pos.x0, cbar_y, cbar_len, cbar_height])
+cax_wales = fig.add_axes([pos.x0 + cbar_len + cbar_gap, cbar_y, cbar_len, cbar_height])
+
+fig.colorbar(
+    im_hamp, cax=cax_hamp, orientation="horizontal", label=r"$Z_e$ / mm$^6$ m$^{-3}$"
+)
+fig.colorbar(im_wales, cax=cax_wales, orientation="horizontal", label=r"RH / %")
+
+# c) Vertical velocity in the circle
+circle.wvel.plot(y="altitude", ax=ax_ds, color="k")
+ax_ds.axvline(0, color="k", linestyle=":", linewidth=1, zorder=0)
+ax_ds.set(
+    xlabel="vertical velocity / m s$^{-1}$",
+    ylabel="height / km",
+    title="",
+    xlim=(-0.075, 0.075),
+    ylim=(0, 13.5),
+)
+
 sns.despine()
 
-# d), e) specMACS images; added after sns.despine(), which would remove part of their borders
+# d), e) specMACS images; added after sns.despine(), which would remove part of their borders.
+# Their top is set so that they start below the colour bars of b).
+fig.canvas.draw()
+inv = fig.transFigure.inverted()
+cbar_bottom = min(c.get_tightbbox().transformed(inv).y0 for c in (cax_hamp, cax_wales))
+cell = gs[2, :].get_position(fig)
+sm_top = (cbar_bottom - 0.045 - cell.y0) / cell.height
+
 axs_sm = fig.add_subfigure(gs[2, :]).subplot_mosaic(
     [["glint0", "rgb", "cth"], ["glint1", "reff", "veff"]],
-    gridspec_kw={"hspace": 0.12, "wspace": 0.0, "top": 0.92},
+    gridspec_kw={"hspace": 0.12, "wspace": 0.25, "top": sm_top},
 )
 
 for i, t in enumerate(sunglint_images.time.values):
@@ -309,9 +346,9 @@ for ax in axs_sm.values():
     ax.label_outer()
 
 for ax, label, x in zip(
-    [ax_lam, ax_ds, ax_wales, axs_sm["glint0"], axs_sm["rgb"]],
+    [ax_lam, ax_wales, ax_ds, axs_sm["glint0"], axs_sm["rgb"]],
     ["a)", "b)", "c)", "d)", "e)"],
-    [-0.06, -0.3, -0.05, -0.3, -0.05],
+    [-0.03, -0.05, -0.3, -0.3, -0.05],
 ):
     ax.set_title(label, loc="left", x=x, fontweight="bold")
 
