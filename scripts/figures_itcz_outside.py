@@ -17,9 +17,10 @@ import cmocean
 
 import importlib
 import percusion
+import percusion.utils
 from pathlib import Path
 
-importlib.reload(percusion)
+importlib.reload(percusion.utils)
 from percusion.utils import base_map, get_halo_position
 from percusion.datasets import open_dataset
 
@@ -147,26 +148,30 @@ except KeyError:
 
 
 # %%
-fig = plt.figure(figsize=(12, 9.8))
+fig = plt.figure(figsize=(12, 10.8))
 gs = fig.add_gridspec(
-    3, 2, height_ratios=[1.5, 1, 0.3], width_ratios=[4, 1], hspace=0.12, wspace=0.4
+    3, 2, height_ratios=[1.5, 1, 0.3], width_ratios=[4, 1], hspace=0.32, wspace=0.4
 )
 ax_lam = fig.add_subplot(gs[0, 0], projection=ccrs.PlateCarree())
 ax_ds = fig.add_subplot(gs[0, 1])
 ax_hamp = fig.add_subplot(gs[1, :])
 ax_velox = fig.add_subplot(gs[2, :], sharex=ax_hamp)
 
-CBAR_WIDTH = 0.01
-
-
-def add_cbar(im, ax, label, offset=0.015):
-    pos = ax.get_position()
-    cax = fig.add_axes([pos.x1 + offset, pos.y0, CBAR_WIDTH, pos.height])
-    return fig.colorbar(im, cax=cax, orientation="vertical", label=label)
-
+cbar_width = 0.01
 
 # a) LAM CWV with HAMP CWV along track
 base_map(coastline_kwargs={"color": "k"}, ax=ax_lam)
+
+right_edge = 0.90
+pos_b = ax_hamp.get_position()
+map_width = right_edge - 0.075 - pos_b.x0  # 0.075 leaves room for the colorbar
+
+# height that fills this width without distorting the map
+lon0, lon1, lat0, lat1 = ax_lam.get_extent()
+fig_w, fig_h = fig.get_size_inches()
+map_height = map_width * (fig_w / fig_h) * (lat1 - lat0) / (lon1 - lon0)
+
+ax_lam.set_position([pos_b.x0, pos_b.y1 + 0.06, map_width, map_height])
 
 cmap_cwv = plt.cm.Blues.copy()
 norm_cwv = TwoSlopeNorm(vmin=30, vcenter=48, vmax=70)
@@ -193,35 +198,13 @@ ax_lam.plot(
     tracks.lon.where(in_segment), tracks.lat.where(in_segment), color="C1", zorder=32
 )
 ax_lam.set_title(flight_id)
-# cartopy hides set_xlabel/set_ylabel on map axes
-ax_lam.text(0.5, -0.1, "longitude", transform=ax_lam.transAxes, ha="center", va="top")
-ax_lam.text(
-    -0.07,
-    0.5,
-    "latitude",
-    transform=ax_lam.transAxes,
-    rotation=90,
-    ha="right",
-    va="center",
-)
 
 ax_lam.apply_aspect()
-pos_lam = ax_lam.get_position()
-pos_ds = ax_ds.get_position()
-ax_ds.set_position([pos_ds.x0, pos_lam.y0, pos_ds.width, pos_lam.height])
-add_cbar(im_lam, ax_lam, rf"CWV / mm")
+pos = ax_lam.get_position()
+cax_lam = fig.add_axes([pos.x1 + 0.015, pos.y0, cbar_width, pos.height])
+fig.colorbar(im_lam, cax=cax_lam, orientation="vertical", label="CWV / mm")
 
-# b) circle-mean vertical velocity
-wvel_circle_sel.plot(y="altitude", ax=ax_ds, color="C1")
-ax_ds.axvline(0, color="k", linestyle=":", linewidth=1, zorder=0)
-ax_ds.set(
-    xlabel="vertical velocity / m s$^{-1}$",
-    ylabel="height / km",
-    xlim=(-0.075, 0.075),
-    ylim=(0, 13),
-)
-
-# c) WALES backscatter ratio and HAMP radar reflectivity
+# b) WALES backscatter ratio and HAMP radar reflectivity
 cmap_wales = LinearSegmentedColormap.from_list(
     "WALES_BSR",
     """#cce5ff
@@ -256,13 +239,13 @@ im_hamp = refl.plot(
     rasterized=True,
 )
 
-ax_hamp.axvline(exit_times[0].values, color="k", linewidth=1, zorder=30)
-ax_hamp.axvline(
-    enter_times[-1].values, color="k", linestyle="--", linewidth=1, zorder=30
-)
-ax_hamp.set_ylim(0.5, 11)
+for ax in (ax_hamp, ax_velox):
+    ax.axvline(exit_times[0].values, color="k", linewidth=1, zorder=30)
+    ax.axvline(
+        enter_times[-1].values, color="k", linestyle="--", linewidth=1, zorder=30
+    )
+ax_hamp.set_ylim(0, 11)
 ax_hamp.set_ylabel("height / km")
-
 
 # d) VELOX brightness temperature
 im_velox = velox_bt_2d.plot.imshow(
@@ -305,30 +288,59 @@ ax_velox.set_yticks([])
 ax_velox.set_ylabel("")
 ax_velox.spines["left"].set_visible(False)
 
+# layout: b) and d) narrower, c) next to b), colour bars below b)
+p = ax_velox.get_position()
+ax_velox.set_position([p.x0, p.y0 - 0.02, p.width, p.height])
 
-# shared time axis for c) and d), colour bars
 for ax in (ax_hamp, ax_velox):
     p = ax.get_position()
-    ax.set_position([p.x0, p.y0, p.width * 0.82, p.height])
+    ax.set_position([p.x0, p.y0, p.width * 0.74, p.height])
+pos = ax_hamp.get_position()
 
+ax_ds.set_position([pos.x1 + 0.07, pos.y0, ax_ds.get_position().width, pos.height])
+
+cbar_height = 0.012
+cbar_gap = 0.04
+cbar_len = (pos.width - cbar_gap) / 2
+cbar_y = pos.y0 - 0.01 - cbar_height
+
+cax_hamp = fig.add_axes([pos.x0, cbar_y, cbar_len, cbar_height])
+cax_wales = fig.add_axes([pos.x0 + cbar_len + cbar_gap, cbar_y, cbar_len, cbar_height])
+
+fig.colorbar(
+    im_hamp, cax=cax_hamp, orientation="horizontal", label=r"$Z_e$ / mm$^6$ m$^{-3}$"
+)
+fig.colorbar(
+    im_wales, cax=cax_wales, orientation="horizontal", label="total backscatter ratio"
+)
+
+# c) circle-mean vertical velocity
+wvel_circle_sel.plot(y="altitude", ax=ax_ds, color="C1")
+ax_ds.axvline(0, color="k", linestyle=":", linewidth=1, zorder=0)
+ax_ds.set(
+    xlabel="vertical velocity / m s$^{-1}$",
+    ylabel="height / km",
+    xlim=(-0.075, 0.075),
+    ylim=(0, 11),
+)
+
+# shared time axis for b) and d)
 ax_velox.set_xlim(segment_start, segment_end)
 ax_hamp.tick_params(labelbottom=False)
 ax_hamp.set_xlabel("")
 ax_hamp.xaxis.get_offset_text().set_visible(False)
 ax_velox.set_xlabel("time / UTC")
 
-add_cbar(im_hamp, ax_hamp, r"$Z_e$ / mm$^6$ m$^{-3}$")
-add_cbar(im_wales, ax_hamp, "total backscatter ratio", offset=0.095)
-
-fig_w, fig_h = fig.get_size_inches()
-thickness = (
-    CBAR_WIDTH * fig_w / fig_h
-)  # same physical thickness as the vertical colour bars
-
+# VELOX colour bar to the right of d), below c)
 pos_v = ax_velox.get_position()
 pos_ds = ax_ds.get_position()
 cax_velox = fig.add_axes(
-    [pos_ds.x0, pos_v.y0 + (pos_v.height - thickness) / 2, pos_ds.width, thickness]
+    [
+        pos_ds.x0 - 1,
+        pos_v.y0 + (pos_v.height - cbar_height) / 2,
+        pos_ds.width,
+        cbar_height,
+    ]
 )
 cb_velox = fig.colorbar(
     im_velox, cax=cax_velox, orientation="horizontal", label=r"$T_\mathrm{B}$ / °C"
@@ -342,9 +354,9 @@ sns.despine()
 for ax in (ax_ds, ax_hamp, ax_velox):
     ax.set_title("")
 for ax, label, x in zip(
-    [ax_lam, ax_ds, ax_hamp, ax_velox],
+    [ax_lam, ax_hamp, ax_ds, ax_velox],
     ["a)", "b)", "c)", "d)"],
-    [-0.06, -0.3, -0.05, -0.05],
+    [-0.03, -0.05, -0.3, -0.05],
 ):
     ax.set_title(label, loc="left", x=x, fontweight="bold")
 
