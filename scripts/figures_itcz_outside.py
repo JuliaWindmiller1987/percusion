@@ -336,7 +336,7 @@ pos_v = ax_velox.get_position()
 pos_ds = ax_ds.get_position()
 cax_velox = fig.add_axes(
     [
-        pos_ds.x0 - 1,
+        pos_ds.x0,
         pos_v.y0 + (pos_v.height - cbar_height) / 2,
         pos_ds.width,
         cbar_height,
