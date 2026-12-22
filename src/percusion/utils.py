@@ -62,6 +62,9 @@ def get_sonde_serial_ids(ds, circle_id):
     return ds.vaisala_serial_id.isel(sonde=slice(idx - nb_sondes_in_circle, idx)).values
 
 
+from cartopy.mpl.ticker import LongitudeFormatter, LatitudeFormatter
+
+
 def base_map(
     lon_min=lon_min,
     lon_max=lon_max,
@@ -70,6 +73,7 @@ def base_map(
     size=8,
     aspect=16 / 9,
     coastline_kwargs=None,
+    fontsize=None,
     ax=None,
 ):
     map_extent = [lon_min, lon_max, lat_min, lat_max]
@@ -91,18 +95,19 @@ def base_map(
     ax.set_extent(map_extent, crs=ccrs.PlateCarree())
 
     default_coast = {"color": "white", "alpha": 1.0}
-    default_coast.update(coastline_kwargs)
+    default_coast.update(coastline_kwargs or {})
     ax.coastlines(**default_coast)
 
-    gl = ax.gridlines(
-        draw_labels=True,
-        alpha=0.0,
-        xlocs=range(-60, -10, 10),
-        ylocs=range(0, 25, 5),
-    )
+    # real ticks instead of gridliner labels, so that axis labels are shown
+    ax.set_xticks(range(-60, -10, 10), crs=ccrs.PlateCarree())
+    ax.set_yticks(range(0, 25, 5), crs=ccrs.PlateCarree())
+    ax.xaxis.set_major_formatter(LongitudeFormatter())
+    ax.yaxis.set_major_formatter(LatitudeFormatter())
+    if fontsize is not None:
+        ax.tick_params(labelsize=fontsize)
+    ax.set_xlabel("longitude", fontsize=fontsize)
+    ax.set_ylabel("latitude", fontsize=fontsize)
 
-    gl.top_labels = False
-    gl.right_labels = False
     return fig, ax
 
 

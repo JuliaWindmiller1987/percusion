@@ -88,7 +88,7 @@ list_of_kinds(events)
 
 # %%
 
-fig, ax = base_map(coastline_kwargs={"color": "k"})
+fig, ax = base_map(coastline_kwargs={"color": "k"}, fontsize=14)
 
 cmap = plt.get_cmap("Blues")
 norm = mcolors.Normalize(vmin=36, vmax=68)
@@ -97,7 +97,13 @@ tcwv_levels = [48]
 tcwv_colors = [cmap(norm(level)) for level in tcwv_levels]
 
 tcwv_era5.mean("valid_time").tcwv.plot.contour(
-    ax=ax, linewidths=4, levels=tcwv_levels, colors=tcwv_colors, zorder=1, alpha=0.75
+    ax=ax,
+    linewidths=4,
+    levels=tcwv_levels,
+    colors=tcwv_colors,
+    zorder=1,
+    alpha=0.75,
+    add_labels=False,
 )
 
 ax.plot(ds.lon, ds.lat, **halo_plot_dic)
@@ -256,9 +262,6 @@ for obs_name, obs_props in obs_dic.items():
 
 
 ax.legend(handles, labels, loc="lower left", frameon=False)
-
-ax.set_xlabel("longitude / °")
-ax.set_ylabel("latitude / °")
 ax.set_title(" ")
 
 # ax.scatter(sal.lon, sal.lat, marker="o", color="k")

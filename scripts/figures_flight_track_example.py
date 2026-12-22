@@ -99,7 +99,7 @@ tcwv_grid, lon_edges, lat_edges, _ = binned_statistic_2d(
 
 # %%
 
-fig, ax = base_map(coastline_kwargs={"color": "k"})
+fig, ax = base_map(coastline_kwargs={"color": "k"}, fontsize=14)
 goes_overlay(sat_date_time, ax)
 cax = ax.inset_axes([1.02, 0.0, 0.015, 1])
 
@@ -152,12 +152,9 @@ cf = ax.contourf(
 )
 overlays.append(cf)
 
-fig.colorbar(
-    cf,
-    label="CWV / mm",
-    cax=cax,
-    orientation="vertical",
-)
+cb = fig.colorbar(cf, cax=cax, orientation="vertical")
+cb.set_label("CWV / mm", fontsize=14)
+cb.ax.tick_params(labelsize=14)
 
 fig.canvas.draw_idle()
 fig
