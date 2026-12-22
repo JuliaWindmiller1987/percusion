@@ -209,7 +209,7 @@ ax_lam.apply_aspect()
 pos_lam = ax_lam.get_position()
 pos_ds = ax_ds.get_position()
 ax_ds.set_position([pos_ds.x0, pos_lam.y0, pos_ds.width, pos_lam.height])
-add_cbar(im_lam, ax_lam, rf"{ds_lam_sel.long_name} / {ds_lam_sel.units}")
+add_cbar(im_lam, ax_lam, rf"CWV / mm")
 
 # b) circle-mean vertical velocity
 wvel_circle_sel.plot(y="altitude", ax=ax_ds, color="C1")

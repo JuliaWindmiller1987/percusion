@@ -326,7 +326,7 @@ ful_north_east_binned_iwv.plot(**dic_ful, linestyle=":")
 # ful_bacardi_high_lat_binned_iwv.plot(**dic_ful, linestyle=":")
 # ful_north_west_binned_iwv.plot(**dic_ful, linestyle="--")
 
-ax_rad_flux.set_ylabel("ULRF / W m$^{-2}$", color=color_ful)
+ax_rad_flux.set_ylabel(r"$F_\mathrm{up, TIR}$ / W m$^{-2}$", color=color_ful)
 ax_rad_flux.tick_params(axis="y", colors=color_ful)
 ax_rad_flux.set_ylim(200, 300)
 ax_rad_flux.spines["left"].set_color(color_ful)

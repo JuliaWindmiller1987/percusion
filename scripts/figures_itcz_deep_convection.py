@@ -282,7 +282,7 @@ cwv_circle_in_segment = circles_flight_day.sel(
 print(f"Mean IWV in circle segment: {cwv_circle_in_segment:.2f} kg/m^2")
 
 
-F_net_solar.plot.line(x="time", color="#4477AA", label="Solar", ax=ax_bacardi)
+F_net_solar.plot.line(x="time", color="#4477AA", label="solar", ax=ax_bacardi)
 F_net_tir.plot.line(x="time", color="#EE6677", label="TIR", ax=ax_bacardi)
 
 ax_bacardi.fill_between(
