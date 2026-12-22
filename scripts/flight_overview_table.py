@@ -20,6 +20,13 @@ PLATFORM_TO_KIND = {
     "EC": "ec_underpass",
     "PACE": "pace_underpass",
 }
+# Coordination with the INCAS King Air (KA) is not in the flight segmentation;
+KING_AIR_FLIGHTS = {
+    "HALO-20240822a",
+    "HALO-20240827a",
+    "HALO-20240831a",
+    "HALO-20240903a",
+}
 PATTERN_METEOR_OVERPASS = re.compile(r"including .*METEOR overpass")
 MIN_ON_EC_TRACK = np.timedelta64(10, "m")
 
@@ -217,6 +224,11 @@ for flight_id, flight_info in flights.items():
             entries.append(platform)
         elif count > 1:
             entries.append(f"{platform} ({count})")
+
+    if flight_id in KING_AIR_FLIGHTS:
+        entries.append("KA")
+    entries.sort(key=lambda e: 0 if e.startswith("ATR") else 1 if e == "KA" else 2)
+
     coordination_dict[flight_id] = ", ".join(entries)
 
 # %% Build table
@@ -270,14 +282,14 @@ caption = (
     "(SAL: Sal, Cabo Verde; BB: Barbados), and durations are in hours and minutes (h:min). "
     "The \\textit{Coordination} column lists the platforms coordinated with during each flight. "
     "Numbers in brackets indicate repeated coordination events with the same platform. "
+    "Collocated flights with the INCAS King Air are indicated by KA. "
     "For METEOR, each overpass and each circle around the ship counts as one coordination event, but "
     "an overpass happening on or very close to a circle track does not count as a separate event. "
     "For EarthCARE (EC), the superscript indicates how long HALO flew (at constant altitude) along the EarthCARE track "
     "around the overpass: 2 if it did so for at least ten minutes both before and after the "
     "overpass, 1 if only on one side, and 0 otherwise. "
     "The \\textit{Circles} column shows how many circles were flown during the flight. "
-    "The number of circles for which vertical motion was calculated is given in brackets. "
-    "#TODO: Add coordination with CELLO / the King Air"
+    "The number of circles for which vertical motion was calculated is given in brackets."
 )
 
 # %% Write LaTeX table
@@ -289,3 +301,5 @@ print(latex_table)
 
 with open(PROJECT_ROOT / "tables" / "flight_overview_table.tex", "w") as f:
     f.write(latex_table)
+
+# %%
