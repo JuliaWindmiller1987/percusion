@@ -21,8 +21,8 @@ from percusion.datasets import open_dataset
 PROJECT_ROOT = Path(percusion.__file__).resolve().parents[2]
 
 PERIODS = {
-    "East Atlantic": ("2024-08-11", "2024-09-05"),
     "West Atlantic": ("2024-09-07", "2024-09-28"),
+    "East Atlantic": ("2024-08-11", "2024-09-05"),
     "all": ("2024-08-11", "2024-09-28"),
 }
 
@@ -125,7 +125,7 @@ for ax, (name, (start, end)) in zip(axes, PERIODS.items()):
     ax.set_ylim(-0.7, 0.15)
 
     ax.text(
-        -0.18 if name == "East Atlantic" else -0.11,
+        -0.18 if name == "West Atlantic" else -0.11,
         1.05,
         f"{chr(97 + list(PERIODS.keys()).index(name))})",
         transform=ax.transAxes,
