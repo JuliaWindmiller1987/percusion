@@ -109,16 +109,25 @@ for i, t in enumerate(ds_iwv["circle_time_pd"][1:], start=1):
 
 # %%
 
-fig = plt.figure(figsize=(10, 6), layout="constrained")
-subfig_top, subfig_bottom = fig.subfigures(2, 1, height_ratios=[1, 0.8])
+fig = plt.figure(figsize=(10, 9), layout="constrained")
+gs = fig.add_gridspec(3, 2, width_ratios=[1.2, 1], height_ratios=[1, 1, 1], hspace=0.05)
 
-ax = subfig_top.subplots(1, 2, sharey=True, gridspec_kw={"width_ratios": [3, 1]})
-ax_lat = subfig_bottom.subplots(1, 2, sharey=True, sharex=True)
+ax_east = fig.add_subplot(gs[0, 0])
+ax_west = fig.add_subplot(gs[1, 0], sharey=ax_east)
+ax_lat = [fig.add_subplot(gs[0, 1], sharey=ax_east)]
+ax_lat.append(fig.add_subplot(gs[1, 1], sharex=ax_lat[0], sharey=ax_east))
+
+sub = gs[2, :].subgridspec(1, 3, width_ratios=[0.5, 1.2, 0.5])
+ax_pdf = fig.add_subplot(sub[1])
 
 col_ds, col_hamp = "C0", "#444865"  # "#FC9241"
-marker = "o"
+marker = "D"
 
-plt.sca(ax[0])
+t = ds_iwv["circle_time_pd"].values
+is_east = t < np.datetime64(PERIODS["East Atlantic"][-1])
+is_west = t >= np.datetime64(PERIODS["West Atlantic"][0])
+
+regions = np.select([is_east, is_west], ["east", "west"], default="transit")
 
 scatter_kwargs = {"color": col_ds, "clip_on": False}
 hlines_kwargs = {"color": "k", "alpha": 0.5, "linewidth": 1, "linestyle": ":"}
@@ -141,6 +150,10 @@ for i in range(num_circles):
         alpha = 0.35
         num_larger_cwv_circles += 1
 
+    if regions[i] == "transit":
+        continue
+
+    plt.sca(ax_west if regions[i] == "west" else ax_east)
     plt.vlines(
         x_values[i],
         ds_iwv["iwv_circle_min"][i],
@@ -162,42 +175,24 @@ print(
     f"Out of {len(ds_ds.circle_id)}: \n {num_transition_circles} circles are transition circles. \n"
 )
 
-plt.axhline(cwv_threshold, **hlines_kwargs)
+for a in (ax_east, ax_west):
+    plt.sca(a)
+    plt.axhline(cwv_threshold, **hlines_kwargs)
+    plt.xticks(x_ticks, x_labels, rotation=45)
+    plt.ylabel("CWV / mm")
 
-plt.xticks(x_ticks, x_labels, rotation=45)
-
-plt.xlabel("flight date / MM-DD")
-plt.ylabel("CWV / mm")
-
-plt.xlim(0, x_ticks[-1] + 0.5)
-
-plt.vlines(
-    x_ticks[np.where(np.array(x_labels) == "09-06")[0][0]],
-    30,
-    38,
-    color="k",
-    alpha=1,
-    linewidth=0.75,
-    linestyle="solid",
-)
-
-for day in ["08-25", "09-19"]:
-    plt.text(
-        x_ticks[np.where(np.array(x_labels) == day)[0][0]],
-        32,
-        "East Atlantic" if day == "08-25" else "West Atlantic",
-        fontsize=9,
-        va="bottom",
-        ha="center",
-    )
+i_east = np.where(np.array(x_labels) == "09-03")[0][0]
+i_west = np.where(np.array(x_labels) == "09-07")[0][0]
+ax_east.set_xlim(0, x_ticks[i_east] + 0.5)
+ax_west.set_xlim(x_ticks[i_west], x_ticks[-1] + 0.5)
+ax_west.set_xlabel("flight date / MM-DD")
 
 
-plt.sca(ax[1])
+plt.sca(ax_pdf)
 
 
 hist_kwargs = {
     "density": True,
-    "orientation": "horizontal",
     "bins": bins,
     "clip_on": True,
 }
@@ -205,7 +200,7 @@ hist_kwargs = {
 for h_type in ["step"]:
     alpha = 1.0 if h_type == "step" else 0.3
 
-    pdf_values_ds, bins_cwv_ds, _ = ax[1].hist(
+    pdf_values_ds, bins_cwv_ds, _ = ax_pdf.hist(
         ds_ds.iwv.values,
         histtype=h_type,
         color=col_ds,
@@ -214,7 +209,7 @@ for h_type in ["step"]:
         **hist_kwargs,
     )
 
-    pdf_values_hamp, bins_cwv_hamp, _ = ax[1].hist(
+    pdf_values_hamp, bins_cwv_hamp, _ = ax_pdf.hist(
         iwv_hamp_orcestra.values,
         histtype=h_type,
         color=col_hamp,
@@ -224,12 +219,13 @@ for h_type in ["step"]:
     )
 
 
-plt.axhline(cwv_threshold, **hlines_kwargs)
-plt.ylim(30, bins[-1])
-plt.xlim(0, 0.08)
+plt.axvline(cwv_threshold, **hlines_kwargs)
+plt.xlim(30, bins[-1])
+plt.ylim(0, 0.07)
 plt.legend(frameon=False)
 
-ax[1].set_xlabel("PDF / mm$^{-1}$")
+ax_pdf.set_xlabel("CWV / mm")
+ax_pdf.set_ylabel("PDF / mm$^{-1}$")
 
 #
 
@@ -309,31 +305,25 @@ for a, (name, (start, end)) in zip(ax_lat, PERIODS.items()):
         path_effects=[pe.withStroke(linewidth=3, foreground="white")],
     )
 
-    a.text(
-        10,
-        32,
-        name,
-        fontsize=9,
-        va="bottom",
-        ha="center",
-    )
-
     a.axhline(cwv_threshold, **hlines_kwargs)
-    a.set_xlabel("latitude / °N")
     a.set_xlim(2, 18)
+    a.set_xticks(range(2, 19, 4))
+    a.tick_params(labelleft=False)
 
 
 a.set_ylim(30, bins[-1])
 
-ax_lat[0].set_ylabel("CWV / mm")
+ax_lat[1].set_xlabel("latitude / °N")
 
 
-all_axes = list(ax) + list(ax_lat)
+all_axes = [ax_east, ax_lat[0], ax_west, ax_lat[1], ax_pdf]
 
 for a in all_axes:
     a.spines["left"].set_position(("outward", 5))
 
-for a, lbl, off in zip(all_axes, ["a)", "b)", "c)", "d)"], [-0.1, -0.2, -0.15, -0.15]):
+for a, lbl, off in zip(
+    all_axes, ["a)", "b)", "c)", "d)", "e)"], [-0.1, -0.08, -0.1, -0.08, -0.15]
+):
     a.text(
         off,
         1.05,
