@@ -186,6 +186,7 @@ ax_lam.scatter(
     norm=norm_cwv,
     s=10,
     zorder=31,
+    rasterized=True,
 )
 in_segment = (tracks.time >= segment_start) & (tracks.time <= segment_end)
 ax_lam.plot(
@@ -241,6 +242,7 @@ im_wales = wales.plot(
     norm=colors.LogNorm(vmin=1, vmax=100),
     alpha=0.9,
     add_colorbar=False,
+    rasterized=True,
 )
 
 refl = ds_hamp_flight.radar_reflectivity.sel(time=slice(segment_start, segment_end))
@@ -251,6 +253,7 @@ im_hamp = refl.plot(
     cmap=cmap_hamp,
     norm=colors.LogNorm(vmin=1e-5, vmax=1e5),
     add_colorbar=False,
+    rasterized=True,
 )
 
 ax_hamp.axvline(exit_times[0].values, color="k", linewidth=1, zorder=30)
@@ -263,10 +266,44 @@ ax_hamp.set_ylabel("height / km")
 
 # d) VELOX brightness temperature
 im_velox = velox_bt_2d.plot.imshow(
-    x="time", ax=ax_velox, cmap=cmocean.cm.thermal, vmin=8, vmax=22, add_colorbar=False
+    x="time",
+    ax=ax_velox,
+    cmap=cmocean.cm.thermal,
+    vmin=8,
+    vmax=22,
+    add_colorbar=False,
+    rasterized=True,
 )
-ax_velox.set_ylabel("swath / pixel")
-ax_velox.yaxis.set_major_locator(MultipleLocator(200))
+
+bar_km = 6
+bar_px = velox_bt_2d.sizes["x"]
+
+trans = ax_velox.get_yaxis_transform()  # x: axes fraction, y: pixels
+
+ax_velox.annotate(
+    "",
+    xy=(-0.012, 0),
+    xytext=(-0.012, bar_px),
+    xycoords=trans,
+    textcoords=trans,
+    annotation_clip=False,
+    arrowprops=dict(
+        arrowstyle="|-|, widthA=0.3, widthB=0.3", lw=1, shrinkA=0, shrinkB=0
+    ),
+)
+ax_velox.text(
+    -0.022,
+    bar_px / 2,
+    f"{bar_km} km",
+    transform=trans,
+    rotation=90,
+    ha="right",
+    va="center",
+)
+
+ax_velox.set_yticks([])
+ax_velox.set_ylabel("")
+ax_velox.spines["left"].set_visible(False)
 
 
 # shared time axis for c) and d), colour bars
@@ -282,7 +319,21 @@ ax_velox.set_xlabel("time / UTC")
 
 add_cbar(im_hamp, ax_hamp, r"$Z_e$ / mm$^6$ m$^{-3}$")
 add_cbar(im_wales, ax_hamp, "total backscatter ratio", offset=0.095)
-cb_velox = add_cbar(im_velox, ax_velox, r"$T_\mathrm{B}$ / °C")
+
+fig_w, fig_h = fig.get_size_inches()
+thickness = (
+    CBAR_WIDTH * fig_w / fig_h
+)  # same physical thickness as the vertical colour bars
+
+pos_v = ax_velox.get_position()
+pos_ds = ax_ds.get_position()
+cax_velox = fig.add_axes(
+    [pos_ds.x0, pos_v.y0 + (pos_v.height - thickness) / 2, pos_ds.width, thickness]
+)
+cb_velox = fig.colorbar(
+    im_velox, cax=cax_velox, orientation="horizontal", label=r"$T_\mathrm{B}$ / °C"
+)
+cb_velox.ax.xaxis.set_label_position("top")
 cb_velox.set_ticks([10, 15, 20])
 
 
@@ -298,7 +349,7 @@ for ax, label, x in zip(
     ax.set_title(label, loc="left", x=x, fontweight="bold")
 
 plt.savefig(
-    f"{PROJECT_ROOT}/figures/figures_itcz_outside.png", dpi=300, bbox_inches="tight"
+    f"{PROJECT_ROOT}/figures/figures_itcz_outside.pdf", dpi=300, bbox_inches="tight"
 )
 
 # %%

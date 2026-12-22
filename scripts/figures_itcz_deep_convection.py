@@ -196,6 +196,7 @@ im_wales = ds_wales_sel_segment["RH"].plot(
     ax=ax_hamp,
     cmap=cmap_wales,
     add_colorbar=False,
+    rasterized=True,
 )
 
 ds_hamp_sel_segment = ds_hamp_radar_flight.sel(
@@ -216,6 +217,7 @@ im_hamp = reflectivity_segment.plot(
     cmap=cmap,
     norm=colors.LogNorm(vmin=1e-5, vmax=1e5),
     add_colorbar=False,
+    rasterized=True,
 )
 
 ax_hamp.set_ylabel("height / km")
@@ -321,7 +323,9 @@ for ax, label, x in zip(
     ax.set_title(label, loc="left", x=x, fontweight="bold")
 
 plt.savefig(
-    f"{PROJECT_ROOT}/figures/figures_itcz_deep_convection.png", bbox_inches="tight"
+    f"{PROJECT_ROOT}/figures/figures_itcz_deep_convection.pdf",
+    bbox_inches="tight",
+    dpi=300,
 )
 
 # %%
