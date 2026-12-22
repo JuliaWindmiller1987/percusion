@@ -255,10 +255,7 @@ for flight_id, flight_info in flights.items():
 
     flight_data.append(
         {
-            # No flight report exists for HALO-20240822a
-            "Flight ID": (
-                flight_id if flight_id == "HALO-20240822a" else url_string(flight_id)
-            ),
+            "Flight ID": (url_string(flight_id)),
             "Date": f"{date_obj.month:02d}-{date_obj.day:02d}",
             "Take-off": f"{takeoff_time:%H:%M} ({locations['takeoff']})",
             "Landing": f"{landing_time:%H:%M} ({locations['landing']})",
