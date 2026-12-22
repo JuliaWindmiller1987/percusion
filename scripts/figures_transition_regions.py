@@ -187,6 +187,18 @@ ax_east.set_xlim(0, x_ticks[i_east] + 0.5)
 ax_west.set_xlim(x_ticks[i_west], x_ticks[-1] + 0.5)
 ax_west.set_xlabel("flight date / MM-DD")
 
+for a, name in zip((ax_east, ax_west), PERIODS):
+    a.annotate(
+        name,
+        xy=(-0.18, 0.5),
+        xycoords="axes fraction",
+        rotation=90,
+        ha="center",
+        va="center",
+        fontsize=13,
+        # fontstyle="italic",
+        color="k",
+    )
 
 plt.sca(ax_pdf)
 
@@ -322,7 +334,7 @@ for a in all_axes:
     a.spines["left"].set_position(("outward", 5))
 
 for a, lbl, off in zip(
-    all_axes, ["a)", "b)", "c)", "d)", "e)"], [-0.1, -0.08, -0.1, -0.08, -0.15]
+    all_axes, ["a)", "b)", "c)", "d)", "e)"], [-0.12, -0.08, -0.12, -0.08, -0.15]
 ):
     a.text(
         off,
